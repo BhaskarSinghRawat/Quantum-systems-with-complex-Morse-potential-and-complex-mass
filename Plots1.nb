@@ -1,0 +1,4865 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 12.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[    180748,       4857]
+NotebookOptionsPosition[    179374,       4833]
+NotebookOutlinePosition[    179708,       4848]
+CellTagsIndexPosition[    179665,       4845]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar", " ", "=", " ", "1.868"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"mi", " ", "=", " ", 
+   RowBox[{"2", "*", "0.5039"}]}], ";", " ", 
+  RowBox[{"ai", " ", "=", " ", 
+   RowBox[{"2", "*", "1.868"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"h", " ", "=", " ", "1"}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"m", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"mr", "^", "2"}], " ", "+", " ", 
+        RowBox[{"mi", "^", "2"}]}], ")"}], "^", 
+      RowBox[{"(", 
+       RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"B3", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"2", " ", 
+         RowBox[{"m", "^", "2"}], " ", "Vor"}], ")"}], "/", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"h", "^", "2"}], 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"mr", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"ar", "^", "2"}], "-", 
+              RowBox[{"ai", "^", "2"}]}], ")"}]}], "+", 
+           RowBox[{"2", " ", "mi", " ", "ar", " ", "ai"}]}], ")"}]}], ")"}]}],
+       ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Print", "[", 
+   RowBox[{"\"\<Normalization condition satisfy \>\"", ",", 
+    RowBox[{"Reduce", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{"B3", " ", "ar"}], " ", "+", " ", 
+         RowBox[{"ai", "/", "2"}]}], " ", ">", " ", "0"}], " ", "&&", " ", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"B3", " ", "ai"}], " ", "-", " ", 
+         RowBox[{"ar", "/", "2"}]}], ">", "0"}]}], ",", " ", 
+      RowBox[{"{", 
+       RowBox[{"x1", ",", "p2"}], "}"}], ",", " ", "Reals"}], "]"}]}], "]"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"A1", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "ar"}], "/", "2"}], " ", "+", " ", 
+     RowBox[{"B3", " ", "ai"}]}]}], ";", " ", 
+   RowBox[{"B1", " ", "=", " ", 
+    RowBox[{
+     RowBox[{"ai", "/", "2"}], " ", "+", " ", 
+     RowBox[{"B3", " ", "ar"}]}]}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"F", "[", 
+     RowBox[{"x1_", ",", "p2_"}], "]"}], " ", "=", " ", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"A1", "*", "B1"}], ")"}], " ", 
+     RowBox[{"Exp", "[", 
+      RowBox[{
+       RowBox[{"-", "2"}], 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"A1", "*", 
+          RowBox[{"Abs", "[", "x1", "]"}]}], " ", "+", " ", 
+         RowBox[{"B1", "*", 
+          RowBox[{"Abs", "[", "p2", "]"}]}]}], ")"}]}], "]"}]}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{"P1", " ", "=", " ", 
+  RowBox[{"Quiet", "[", 
+   RowBox[{"DensityPlot", "[", 
+    RowBox[{
+     RowBox[{"F", "[", 
+      RowBox[{"x1", ",", "p2"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x1", ",", 
+       RowBox[{"-", "0.005"}], ",", "0.005"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"p2", ",", 
+       RowBox[{"-", "0.005"}], ",", "0.005"}], "}"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+     RowBox[{"Evaluated", "->", "True"}], ",", 
+     RowBox[{"WorkingPrecision", "->", "100"}], ",", 
+     RowBox[{"PlotPoints", "\[Rule]", "100"}], ",", 
+     RowBox[{"ColorFunction", "\[Rule]", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"Hue", "[", 
+         RowBox[{"0.85", " ", "#"}], "]"}], " ", "&"}], ")"}]}], ",", "\n", 
+     RowBox[{"Axes", "\[Rule]", " ", "True"}], ",", 
+     RowBox[{"AxesStyle", "\[Rule]", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"Black", ",", "Dashed"}], "]"}]}], ",", 
+     RowBox[{"PlotLegends", "\[Rule]", "Automatic"}], ",", 
+     RowBox[{"LabelStyle", "\[Rule]", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"Black", ",", " ", 
+        RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+        RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", " ", 
+        RowBox[{"FontSize", " ", "->", " ", "14"}]}], "]"}]}], ",", 
+     RowBox[{"ExclusionsStyle", "\[Rule]", "Black"}], ",", "\n", 
+     RowBox[{"Frame", " ", "->", " ", "True"}], ",", " ", 
+     RowBox[{"FrameLabel", "\[Rule]", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<Re(x)\>\"", ",", " ", "Italic", ",", " ", "20", ",", " ", 
+          RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}], 
+        ",", 
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<Im(x)\>\"", ",", " ", "Italic", ",", " ", "20", ",", " ", 
+          RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}]}], 
+       "}"}]}], ",", 
+     RowBox[{"FrameStyle", "\[Rule]", 
+      RowBox[{"Directive", "[", "Black", "]"}]}], ",", "\n", 
+     RowBox[{"FrameTicksStyle", " ", "->", " ", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"Black", ",", " ", "18"}], "]"}]}], ",", "\n", 
+     RowBox[{"BaseStyle", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"FontSize", " ", "->", " ", "18"}], ",", " ", 
+        RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+        RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}]}], "}"}]}], 
+     ",", " ", "\n", 
+     RowBox[{"Epilog", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Text", "[", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{
+           "\"\<\!\(\*SubscriptBox[\(H\), \(2\)]\) (GC)\>\"", ",", "White", 
+            ",", "Bold", ",", 
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", 
+            RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", 
+            RowBox[{"FontSize", " ", "->", " ", "18"}]}], "]"}], ",", 
+          RowBox[{"Scaled", "[", 
+           RowBox[{"{", 
+            RowBox[{"0.1", ",", "0.95"}], "}"}], "]"}]}], "]"}], ",", "\n", 
+        RowBox[{"Text", "[", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{
+           "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) = \
+\!\(\*SubscriptBox[\(m\), \(r\)]\), \!\(\*SubscriptBox[\(a\), \(i\)]\) = \
+2\!\(\*SubscriptBox[\(a\), \(r\)]\)\>\"", ",", "White", ",", "Bold", ",", 
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", 
+            RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", 
+            RowBox[{"FontSize", " ", "->", " ", "18"}]}], "]"}], ",", 
+          RowBox[{"Scaled", "[", 
+           RowBox[{"{", 
+            RowBox[{"0.8", ",", "0.95"}], "}"}], "]"}]}], "]"}]}], "}"}]}], 
+     ",", "\n", 
+     RowBox[{"ImageSize", "\[Rule]", " ", "600"}]}], "]"}], "]"}]}]}], "Code",\
+
+ CellChangeTimes->{{3.9675122128428087`*^9, 3.96751232671472*^9}, {
+  3.96751242782897*^9, 3.9675124548848124`*^9}, {3.96751249011616*^9, 
+  3.967512702607209*^9}, {3.9675133718911467`*^9, 3.967513372748394*^9}, {
+  3.967513424254284*^9, 3.967513435556493*^9}, {3.967513475406918*^9, 
+  3.967513479721013*^9}, {3.96751403812405*^9, 3.9675140519678698`*^9}, {
+  3.967514444956953*^9, 3.967514456588333*^9}, {3.9675165815499163`*^9, 
+  3.967516582798719*^9}},
+ CellLabel->
+  "In[414]:=",ExpressionUUID->"36b92195-8f92-4f29-8255-03acdcf15e6b"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar", " ", "=", " ", "1.868"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"mi", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ai", " ", "=", " ", 
+   RowBox[{"2", "*", "1.868"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"h", " ", "=", " ", "1"}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"m", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"mr", "^", "2"}], " ", "+", " ", 
+        RowBox[{"mi", "^", "2"}]}], ")"}], "^", 
+      RowBox[{"(", 
+       RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"B3", " ", "=", " ", 
+   RowBox[{
+    FractionBox[
+     RowBox[{
+      RowBox[{"2", " ", "ai", " ", "ar", " ", "mi"}], "-", 
+      RowBox[{
+       SuperscriptBox["ai", "2"], " ", "mr"}], "+", 
+      RowBox[{
+       SuperscriptBox["ar", "2"], " ", "mr"}], "+", 
+      SqrtBox[
+       RowBox[{
+        SuperscriptBox[
+         RowBox[{"(", 
+          RowBox[{
+           SuperscriptBox["ai", "2"], "+", 
+           SuperscriptBox["ar", "2"]}], ")"}], "2"], " ", 
+        RowBox[{"(", 
+         RowBox[{
+          SuperscriptBox["mi", "2"], "+", 
+          SuperscriptBox["mr", "2"]}], ")"}]}]]}], 
+     RowBox[{
+      RowBox[{"2", " ", 
+       SuperscriptBox["ai", "2"], " ", "mi"}], "-", 
+      RowBox[{"2", " ", 
+       SuperscriptBox["ar", "2"], " ", "mi"}], "+", 
+      RowBox[{"4", " ", "ai", " ", "ar", " ", "mr"}]}]], "//", "Simplify"}]}],
+   ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Print", "[", 
+   RowBox[{"\"\<Normalization condition satisfy \>\"", ",", 
+    RowBox[{"Reduce", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{"B3", " ", "ar"}], " ", "+", " ", 
+         RowBox[{"ai", "/", "2"}]}], " ", ">", " ", "0"}], " ", "&&", " ", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"B3", " ", "ai"}], " ", "-", " ", 
+         RowBox[{"ar", "/", "2"}]}], ">", "0"}]}], ",", " ", 
+      RowBox[{"{", 
+       RowBox[{"x1", ",", "p2"}], "}"}], ",", " ", "Reals"}], "]"}]}], "]"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"A1", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "ar"}], "/", "2"}], " ", "+", " ", 
+     RowBox[{"B3", " ", "ai"}]}]}], ";", " ", 
+   RowBox[{"B1", " ", "=", " ", 
+    RowBox[{
+     RowBox[{"ai", "/", "2"}], " ", "+", " ", 
+     RowBox[{"B3", " ", "ar"}]}]}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"F", "[", 
+     RowBox[{"x1_", ",", "p2_"}], "]"}], " ", "=", " ", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"A1", "*", "B1"}], ")"}], " ", 
+     RowBox[{"Exp", "[", 
+      RowBox[{
+       RowBox[{"-", "2"}], 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"A1", "*", 
+          RowBox[{"Abs", "[", "x1", "]"}]}], " ", "+", " ", 
+         RowBox[{"B1", "*", 
+          RowBox[{"Abs", "[", "p2", "]"}]}]}], ")"}]}], "]"}]}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{"P1", " ", "=", " ", 
+  RowBox[{"Quiet", "[", 
+   RowBox[{"DensityPlot", "[", 
+    RowBox[{
+     RowBox[{"F", "[", 
+      RowBox[{"x1", ",", "p2"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x1", ",", 
+       RowBox[{"-", "1"}], ",", "1"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"p2", ",", 
+       RowBox[{"-", "1"}], ",", "1"}], "}"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+     RowBox[{"Evaluated", "->", "True"}], ",", 
+     RowBox[{"WorkingPrecision", "->", "100"}], ",", 
+     RowBox[{"PlotPoints", "\[Rule]", "100"}], ",", 
+     RowBox[{"ColorFunction", "\[Rule]", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"Hue", "[", 
+         RowBox[{"0.85", " ", "#"}], "]"}], " ", "&"}], ")"}]}], ",", "\n", 
+     RowBox[{"Axes", "\[Rule]", " ", "True"}], ",", 
+     RowBox[{"AxesStyle", "\[Rule]", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"Black", ",", "Dashed"}], "]"}]}], ",", 
+     RowBox[{"PlotLegends", "\[Rule]", "Automatic"}], ",", 
+     RowBox[{"LabelStyle", "\[Rule]", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"Black", ",", " ", 
+        RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+        RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", " ", 
+        RowBox[{"FontSize", " ", "->", " ", "14"}]}], "]"}]}], ",", 
+     RowBox[{"ExclusionsStyle", "\[Rule]", "Black"}], ",", "\n", 
+     RowBox[{"Frame", " ", "->", " ", "True"}], ",", " ", 
+     RowBox[{"FrameLabel", "\[Rule]", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<Re(x)\>\"", ",", " ", "Italic", ",", " ", "20", ",", " ", 
+          RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}], 
+        ",", 
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<Im(x)\>\"", ",", " ", "Italic", ",", " ", "20", ",", " ", 
+          RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}]}], 
+       "}"}]}], ",", 
+     RowBox[{"FrameStyle", "\[Rule]", 
+      RowBox[{"Directive", "[", "Black", "]"}]}], ",", "\n", 
+     RowBox[{"FrameTicksStyle", " ", "->", " ", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"Black", ",", " ", "18"}], "]"}]}], ",", "\n", 
+     RowBox[{"BaseStyle", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"FontSize", " ", "->", " ", "18"}], ",", " ", 
+        RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+        RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}]}], "}"}]}], 
+     ",", " ", "\n", 
+     RowBox[{"Epilog", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Text", "[", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{
+           "\"\<\!\(\*SubscriptBox[\(H\), \(2\)]\) (ROS)\>\"", ",", "White", 
+            ",", "Bold", ",", 
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", 
+            RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", 
+            RowBox[{"FontSize", " ", "->", " ", "18"}]}], "]"}], ",", 
+          RowBox[{"Scaled", "[", 
+           RowBox[{"{", 
+            RowBox[{"0.1", ",", "0.95"}], "}"}], "]"}]}], "]"}], ",", "\n", 
+        RowBox[{"Text", "[", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{
+           "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) = \
+\!\(\*SubscriptBox[\(m\), \(r\)]\), \!\(\*SubscriptBox[\(a\), \(i\)]\) = \
+2\!\(\*SubscriptBox[\(a\), \(r\)]\)\>\"", ",", "White", ",", "Bold", ",", 
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", 
+            RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", 
+            RowBox[{"FontSize", " ", "->", " ", "18"}]}], "]"}], ",", 
+          RowBox[{"Scaled", "[", 
+           RowBox[{"{", 
+            RowBox[{"0.83", ",", "0.95"}], "}"}], "]"}]}], "]"}]}], "}"}]}], 
+     ",", "\n", 
+     RowBox[{"ImageSize", "\[Rule]", " ", "600"}]}], "]"}], "]"}]}]}], "Code",\
+
+ CellChangeTimes->{{3.967513037357836*^9, 3.967513127614015*^9}, {
+  3.967513162047227*^9, 3.9675132064476547`*^9}, {3.967513383349962*^9, 
+  3.967513385005146*^9}, {3.967513505208075*^9, 3.9675135113103952`*^9}, {
+  3.967514255328455*^9, 3.9675143251879463`*^9}, {3.967514466970779*^9, 
+  3.96751450938365*^9}},
+ CellLabel->
+  "In[272]:=",ExpressionUUID->"548779cc-0b03-4a8e-9085-3a81c5e267c9"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar", " ", "=", " ", "1.868"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"h", " ", "=", " ", "1"}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"m", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"mr", "^", "2"}], " ", "+", " ", 
+        RowBox[{"mi", "^", "2"}]}], ")"}], "^", 
+      RowBox[{"(", 
+       RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"B3", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"2", " ", 
+          RowBox[{"m", "^", "2"}], " ", "Vor"}], ")"}], "/", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"h", "^", "2"}], 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"mr", 
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"ar", "^", "2"}], "-", 
+               RowBox[{"ai", "^", "2"}]}], ")"}]}], "+", 
+            RowBox[{"2", " ", "mi", " ", "ar", " ", "ai"}]}], ")"}]}], 
+         ")"}]}], ")"}], "^", 
+      RowBox[{"(", 
+       RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"A1", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "ar"}], "/", "2"}], " ", "+", " ", 
+     RowBox[{"B3", " ", "ai"}]}]}], ";", " ", 
+   RowBox[{"B1", " ", "=", " ", 
+    RowBox[{
+     RowBox[{"ai", "/", "2"}], " ", "+", " ", 
+     RowBox[{"B3", " ", "ar"}]}]}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"F", "[", 
+     RowBox[{"x1_", ",", "p2_", ",", "mi_", ",", "ai_"}], "]"}], " ", "=", 
+    " ", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"A1", "*", "B1"}], ")"}], " ", 
+     RowBox[{"Exp", "[", 
+      RowBox[{
+       RowBox[{"-", "2"}], 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"A1", "*", 
+          RowBox[{"Abs", "[", "x1", "]"}]}], " ", "+", " ", 
+         RowBox[{"B1", "*", 
+          RowBox[{"Abs", "[", "p2", "]"}]}]}], ")"}]}], "]"}]}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"boundaryPlot", "[", 
+     RowBox[{
+     "miVal_", ",", " ", "aiVal_", ",", " ", "style_", ",", "range_"}], "]"}],
+     " ", ":=", " ", 
+    RowBox[{"Quiet", "@", 
+     RowBox[{"RegionPlot", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"F", "[", 
+         RowBox[{"x1", ",", " ", "p2", ",", " ", "miVal", ",", " ", "aiVal"}],
+          "]"}], " ", ">", " ", "0"}], ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"x1", ",", " ", 
+         RowBox[{"-", "range"}], ",", " ", "range"}], "}"}], ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"p2", ",", " ", 
+         RowBox[{"-", "range"}], ",", " ", "range"}], "}"}], ",", "\n", 
+       RowBox[{"PlotStyle", " ", "->", " ", "None"}], ",", " ", 
+       RowBox[{"BoundaryStyle", " ", "->", " ", "style"}], ",", "\n", 
+       RowBox[{"Frame", " ", "->", " ", "True"}], ",", " ", 
+       RowBox[{"FrameLabel", "\[Rule]", " ", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{
+           "\"\<Re(x)\>\"", ",", " ", "Italic", ",", " ", "20", ",", " ", 
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}], 
+          ",", 
+          RowBox[{"Style", "[", 
+           RowBox[{
+           "\"\<Im(x)\>\"", ",", " ", "Italic", ",", " ", "20", ",", " ", 
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], 
+           "]"}]}], "}"}]}], ",", 
+       RowBox[{"FrameStyle", "\[Rule]", 
+        RowBox[{"Directive", "[", "Black", "]"}]}], ",", "\n", 
+       RowBox[{"FrameTicksStyle", " ", "->", " ", 
+        RowBox[{"Directive", "[", 
+         RowBox[{"Black", ",", " ", "18"}], "]"}]}], ",", "\n", 
+       RowBox[{"BaseStyle", " ", "->", " ", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"FontSize", " ", "->", " ", "18"}], ",", " ", 
+          RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+          RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}]}], "}"}]}], 
+       ",", "\n", 
+       RowBox[{"Axes", " ", "->", " ", "True"}], ",", " ", 
+       RowBox[{"AxesStyle", " ", "->", " ", 
+        RowBox[{"Directive", "[", 
+         RowBox[{"Black", ",", " ", "Dashed"}], "]"}]}], ",", " ", "\n", 
+       RowBox[{"Epilog", "\[Rule]", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"Text", "[", 
+           RowBox[{
+            RowBox[{"Style", "[", 
+             RowBox[{
+             "\"\<\!\(\*SubscriptBox[\(H\), \(2\)]\) (GS)\>\"", ",", "Black", 
+              ",", 
+              RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", 
+              RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", 
+              RowBox[{"FontSize", " ", "->", " ", "18"}]}], "]"}], ",", 
+            RowBox[{"Scaled", "[", 
+             RowBox[{"{", 
+              RowBox[{"0.1", ",", "0.95"}], "}"}], "]"}]}], "]"}], ",", 
+          RowBox[{"Text", "[", 
+           RowBox[{
+            RowBox[{"Style", "[", 
+             RowBox[{
+             "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) = \!\(\*SubscriptBox[\(m\
+\), \(r\)]\)\>\"", ",", "Black", ",", 
+              RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", 
+              RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", 
+              RowBox[{"FontSize", " ", "->", " ", "18"}]}], "]"}], ",", 
+            RowBox[{"Scaled", "[", 
+             RowBox[{"{", 
+              RowBox[{"0.1", ",", "0.90"}], "}"}], "]"}]}], "]"}]}], "}"}]}], 
+       ",", 
+       RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}]}], ";"}], "\n",
+   "  "}], "\n", 
+ RowBox[{
+  RowBox[{"P1", " ", "=", "  ", 
+   RowBox[{"Legended", "[", "\n", "  ", 
+    RowBox[{
+     RowBox[{"Show", "[", "\n", "    ", 
+      RowBox[{
+       RowBox[{"boundaryPlot", "[", 
+        RowBox[{"0.5039", ",", " ", "1.868", ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"Thick", ",", " ", "Red", ",", " ", "DotDashed"}], "}"}], 
+         ",", "2"}], "]"}], ",", "\n", "    ", 
+       RowBox[{"boundaryPlot", "[", 
+        RowBox[{
+         RowBox[{"2", "*", "0.5039"}], ",", " ", "1.868", ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"Thick", ",", " ", "Blue", ",", " ", "DotDashed"}], "}"}], 
+         ",", "2"}], "]"}], ",", "\n", "    ", 
+       RowBox[{"boundaryPlot", "[", 
+        RowBox[{
+         RowBox[{"3", "*", "0.5039"}], ",", " ", "1.868", ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"Thick", ",", " ", "Green", ",", " ", "DotDashed"}], "}"}], 
+         ",", "2"}], "]"}], ",", "\n", "    ", 
+       RowBox[{"boundaryPlot", "[", 
+        RowBox[{
+         RowBox[{"4", "*", "0.5039"}], ",", " ", "1.868", ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"Thick", ",", " ", "Orange", ",", " ", "DotDashed"}], "}"}],
+          ",", "2"}], "]"}], ",", "\n", "    ", 
+       RowBox[{"boundaryPlot", "[", 
+        RowBox[{
+         RowBox[{"5", "*", "0.5039"}], ",", " ", "1.868", ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"Thick", ",", " ", "Purple", ",", " ", "DotDashed"}], "}"}],
+          ",", "2"}], "]"}]}], "\n", "  ", "]"}], ",", "\n", "  ", 
+     RowBox[{"Placed", "[", "\n", "    ", 
+      RowBox[{
+       RowBox[{"SwatchLegend", "[", "\n", "      ", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+          "Red", ",", " ", "Blue", ",", " ", "Green", ",", " ", "Orange", ",",
+            " ", "Purple"}], "}"}], ",", " ", "\n", "      ", 
+         RowBox[{"{", 
+          RowBox[{
+          "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\)=\!\(\*SubscriptBox[\(m\), \
+\(r\)]\)\>\"", ",", " ", 
+           "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\)=2\!\(\*SubscriptBox[\(m\), \
+\(r\)]\)\>\"", ",", " ", 
+           "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\)=3\!\(\*SubscriptBox[\(m\), \
+\(r\)]\)\>\"", ",", " ", 
+           "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\)=4\!\(\*SubscriptBox[\(m\), \
+\(r\)]\)\>\"", ",", " ", 
+           "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\)=5\!\(\*SubscriptBox[\(m\), \
+\(r\)]\)\>\""}], "}"}], "\n", "    ", ",", 
+         RowBox[{"LabelStyle", "\[Rule]", 
+          RowBox[{"Directive", "[", 
+           RowBox[{"Black", ",", " ", 
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+            RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", " ", 
+            RowBox[{"FontSize", " ", "->", " ", "14"}]}], "]"}]}]}], "]"}], 
+       ",", "\n", "    ", 
+       RowBox[{"Scaled", "[", 
+        RowBox[{"{", 
+         RowBox[{"0.9", ",", " ", "0.87"}], "}"}], "]"}]}], "\n", "  ", 
+      "]"}]}], "\n", "]"}]}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"P2", " ", "=", "  ", 
+   RowBox[{"Legended", "[", "\n", "  ", 
+    RowBox[{
+     RowBox[{"Show", "[", "\n", "    ", 
+      RowBox[{
+       RowBox[{"boundaryPlot", "[", 
+        RowBox[{"0.5039", ",", " ", "1.868", ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"Thick", ",", " ", "Red", ",", " ", "DotDashed"}], "}"}], 
+         ",", "2"}], "]"}], ",", "\n", "    ", 
+       RowBox[{"boundaryPlot", "[", 
+        RowBox[{
+         RowBox[{"0.2", "*", "0.5039"}], ",", " ", "1.868", ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"Thick", ",", " ", "Blue", ",", " ", "DotDashed"}], "}"}], 
+         ",", "2"}], "]"}], ",", "\n", "    ", 
+       RowBox[{"boundaryPlot", "[", 
+        RowBox[{
+         RowBox[{"0.3", "*", "0.5039"}], ",", " ", "1.868", ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"Thick", ",", " ", "Green", ",", " ", "DotDashed"}], "}"}], 
+         ",", "2"}], "]"}], ",", "\n", "    ", 
+       RowBox[{"boundaryPlot", "[", 
+        RowBox[{
+         RowBox[{"0.4", "*", "0.5039"}], ",", " ", "1.868", ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"Thick", ",", " ", "Orange", ",", " ", "DotDashed"}], "}"}],
+          ",", "2"}], "]"}], ",", "\n", "    ", 
+       RowBox[{"boundaryPlot", "[", 
+        RowBox[{
+         RowBox[{"0.5", "*", "0.5039"}], ",", " ", "1.868", ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"Thick", ",", " ", "Purple", ",", " ", "DotDashed"}], "}"}],
+          ",", "2"}], "]"}]}], "\n", "  ", "]"}], ",", "\n", "  ", 
+     RowBox[{"Placed", "[", "\n", "    ", 
+      RowBox[{
+       RowBox[{"SwatchLegend", "[", "\n", "      ", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+          "Red", ",", " ", "Blue", ",", " ", "Green", ",", " ", "Orange", ",",
+            " ", "Purple"}], "}"}], ",", " ", "\n", "      ", 
+         RowBox[{"{", 
+          RowBox[{
+          "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\)=\!\(\*SubscriptBox[\(m\), \
+\(r\)]\)\>\"", ",", " ", 
+           "\"\<\!\(\*SubscriptBox[\(m\), \
+\(i\)]\)=0.2\!\(\*SubscriptBox[\(m\), \(r\)]\)\>\"", ",", " ", 
+           "\"\<\!\(\*SubscriptBox[\(m\), \
+\(i\)]\)=0.3\!\(\*SubscriptBox[\(m\), \(r\)]\)\>\"", ",", " ", 
+           "\"\<\!\(\*SubscriptBox[\(m\), \
+\(i\)]\)=0.4\!\(\*SubscriptBox[\(m\), \(r\)]\)\>\"", ",", " ", 
+           "\"\<\!\(\*SubscriptBox[\(m\), \
+\(i\)]\)=0.5\!\(\*SubscriptBox[\(m\), \(r\)]\)\>\""}], "}"}], "\n", "    ", 
+         ",", 
+         RowBox[{"LabelStyle", "\[Rule]", 
+          RowBox[{"Directive", "[", 
+           RowBox[{"Black", ",", " ", 
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+            RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", " ", 
+            RowBox[{"FontSize", " ", "->", " ", "14"}]}], "]"}]}]}], "]"}], 
+       ",", "\n", "    ", 
+       RowBox[{"Scaled", "[", 
+        RowBox[{"{", 
+         RowBox[{"0.9", ",", " ", "0.87"}], "}"}], "]"}]}], "\n", "  ", 
+      "]"}]}], "\n", "]"}]}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"P3", " ", "=", "  ", 
+   RowBox[{"Legended", "[", "\n", "  ", 
+    RowBox[{
+     RowBox[{"Show", "[", "\n", "    ", 
+      RowBox[{
+       RowBox[{"boundaryPlot", "[", 
+        RowBox[{"0.5039", ",", " ", "1.868", ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"Thick", ",", " ", "Red", ",", " ", "DotDashed"}], "}"}], 
+         ",", "2"}], "]"}], ",", "\n", "    ", 
+       RowBox[{"boundaryPlot", "[", 
+        RowBox[{"0.5039", ",", " ", 
+         RowBox[{"1.5", "*", "1.868"}], ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"Thick", ",", " ", "Blue", ",", " ", "DotDashed"}], "}"}], 
+         ",", "2"}], "]"}], ",", "\n", "    ", 
+       RowBox[{"boundaryPlot", "[", 
+        RowBox[{"0.5039", ",", " ", 
+         RowBox[{"2", "*", "1.868"}], ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"Thick", ",", " ", "Green", ",", " ", "DotDashed"}], "}"}], 
+         ",", "2"}], "]"}], ",", "\n", "    ", 
+       RowBox[{"boundaryPlot", "[", 
+        RowBox[{"0.5039", ",", " ", 
+         RowBox[{"2.1", "*", "1.868"}], ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"Thick", ",", " ", "Orange", ",", " ", "DotDashed"}], "}"}],
+          ",", "2"}], "]"}], ",", "\n", "    ", 
+       RowBox[{"boundaryPlot", "[", 
+        RowBox[{"0.5039", ",", " ", 
+         RowBox[{"2.3", "*", "1.868"}], ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"Thick", ",", " ", "Purple", ",", " ", "DotDashed"}], "}"}],
+          ",", "2"}], "]"}]}], "\n", "  ", "]"}], ",", "\n", "  ", 
+     RowBox[{"Placed", "[", "\n", "    ", 
+      RowBox[{
+       RowBox[{"SwatchLegend", "[", "\n", "      ", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+          "Red", ",", " ", "Blue", ",", " ", "Green", ",", " ", "Orange", ",",
+            " ", "Purple"}], "}"}], ",", " ", "\n", "      ", 
+         RowBox[{"{", 
+          RowBox[{
+          "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\)=\!\(\*SubscriptBox[\(a\), \
+\(r\)]\)\>\"", ",", " ", 
+           "\"\<\!\(\*SubscriptBox[\(a\), \
+\(i\)]\)=1.5\!\(\*SubscriptBox[\(a\), \(r\)]\)\>\"", ",", " ", 
+           "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\)=2\!\(\*SubscriptBox[\(a\), \
+\(r\)]\)\>\"", ",", " ", 
+           "\"\<\!\(\*SubscriptBox[\(a\), \
+\(i\)]\)=2.1\!\(\*SubscriptBox[\(a\), \(r\)]\)\>\"", ",", " ", 
+           "\"\<\!\(\*SubscriptBox[\(a\), \
+\(i\)]\)=2.3\!\(\*SubscriptBox[\(a\), \(r\)]\)\>\""}], "}"}], "\n", "    ", 
+         ",", 
+         RowBox[{"LabelStyle", "\[Rule]", 
+          RowBox[{"Directive", "[", 
+           RowBox[{"Black", ",", " ", 
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+            RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", " ", 
+            RowBox[{"FontSize", " ", "->", " ", "14"}]}], "]"}]}]}], "]"}], 
+       ",", "\n", "    ", 
+       RowBox[{"Scaled", "[", 
+        RowBox[{"{", 
+         RowBox[{"0.9", ",", " ", "0.87"}], "}"}], "]"}]}], "\n", "  ", 
+      "]"}]}], "\n", "]"}]}], "\n"}], "\n", 
+ RowBox[{"P4", " ", "=", "  ", 
+  RowBox[{"Legended", "[", "\n", "  ", 
+   RowBox[{
+    RowBox[{"Show", "[", "\n", "    ", 
+     RowBox[{
+      RowBox[{"boundaryPlot", "[", 
+       RowBox[{"0.5039", ",", " ", "1.868", ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"Thick", ",", " ", "Red", ",", " ", "DotDashed"}], "}"}], 
+        ",", "4"}], "]"}], ",", "\n", "    ", 
+      RowBox[{"boundaryPlot", "[", 
+       RowBox[{"0.5039", ",", " ", 
+        RowBox[{"0.5", "*", "1.868"}], ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"Thick", ",", " ", "Blue", ",", " ", "DotDashed"}], "}"}], 
+        ",", "4"}], "]"}], ",", "\n", "    ", 
+      RowBox[{"boundaryPlot", "[", 
+       RowBox[{"0.5039", ",", " ", 
+        RowBox[{"0.6", "*", "1.868"}], ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"Thick", ",", " ", "Green", ",", " ", "DotDashed"}], "}"}], 
+        ",", "4"}], "]"}], ",", "\n", "    ", 
+      RowBox[{"boundaryPlot", "[", 
+       RowBox[{"0.5039", ",", " ", 
+        RowBox[{"0.7", "*", "1.868"}], ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"Thick", ",", " ", "Orange", ",", " ", "DotDashed"}], "}"}], 
+        ",", "4"}], "]"}], ",", "\n", "    ", 
+      RowBox[{"boundaryPlot", "[", 
+       RowBox[{"0.5039", ",", " ", 
+        RowBox[{"0.8", "*", "1.868"}], ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"Thick", ",", " ", "Purple", ",", " ", "DotDashed"}], "}"}], 
+        ",", "4"}], "]"}]}], "\n", "  ", "]"}], ",", "\n", "  ", 
+    RowBox[{"Placed", "[", "\n", "    ", 
+     RowBox[{
+      RowBox[{"SwatchLegend", "[", "\n", "      ", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+         "Red", ",", " ", "Blue", ",", " ", "Green", ",", " ", "Orange", ",", 
+          " ", "Purple"}], "}"}], ",", " ", "\n", "      ", 
+        RowBox[{"{", 
+         RowBox[{
+         "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\)=\!\(\*SubscriptBox[\(a\), \
+\(r\)]\)\>\"", ",", " ", 
+          "\"\<\!\(\*SubscriptBox[\(a\), \
+\(i\)]\)=0.5\!\(\*SubscriptBox[\(a\), \(r\)]\)\>\"", ",", " ", 
+          "\"\<\!\(\*SubscriptBox[\(a\), \
+\(i\)]\)=0.6\!\(\*SubscriptBox[\(a\), \(r\)]\)\>\"", ",", " ", 
+          "\"\<\!\(\*SubscriptBox[\(a\), \
+\(i\)]\)=0.7\!\(\*SubscriptBox[\(a\), \(r\)]\)\>\"", ",", " ", 
+          "\"\<\!\(\*SubscriptBox[\(a\), \
+\(i\)]\)=0.8\!\(\*SubscriptBox[\(a\), \(r\)]\)\>\""}], "}"}], "\n", "    ", 
+        ",", 
+        RowBox[{"LabelStyle", "\[Rule]", 
+         RowBox[{"Directive", "[", 
+          RowBox[{"Black", ",", " ", 
+           RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+           
+           RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", " ", 
+           
+           RowBox[{"FontSize", " ", "->", " ", "14"}]}], "]"}]}]}], "]"}], 
+      ",", "\n", "    ", 
+      RowBox[{"Scaled", "[", 
+       RowBox[{"{", 
+        RowBox[{"0.9", ",", " ", "0.87"}], "}"}], "]"}]}], "\n", "  ", 
+     "]"}]}], "\n", "]"}]}]}], "Code",
+ CellChangeTimes->{{3.967515253187951*^9, 3.967515330521891*^9}, {
+   3.967515367480411*^9, 3.967515373618566*^9}, {3.967515421984562*^9, 
+   3.9675154580812883`*^9}, 3.967515490599275*^9, {3.967515688593133*^9, 
+   3.967515782755145*^9}, {3.967515816956024*^9, 3.96751590620925*^9}, {
+   3.9675160045673428`*^9, 3.967516006800351*^9}, {3.967516201070202*^9, 
+   3.9675162533861113`*^9}, {3.967516308484482*^9, 3.967516503884387*^9}, {
+   3.9675165706165113`*^9, 3.967516572280469*^9}, {3.967516620071094*^9, 
+   3.9675166696572733`*^9}, {3.967516798551098*^9, 3.967516800066577*^9}, {
+   3.967516921377286*^9, 3.967516996192024*^9}, {3.967517053676009*^9, 
+   3.967517081587206*^9}, {3.9675171434959793`*^9, 3.967517152025549*^9}, {
+   3.967517642196866*^9, 3.9675177005916443`*^9}, {3.9675177592075377`*^9, 
+   3.967517762627103*^9}, {3.967517838735622*^9, 3.9675178523529177`*^9}, {
+   3.967517889288097*^9, 3.967517893539091*^9}, {3.96751798313066*^9, 
+   3.967517985191332*^9}, {3.967518287152729*^9, 3.96751830770522*^9}, {
+   3.967518356945335*^9, 3.967518542173852*^9}, {3.967518623389512*^9, 
+   3.967518623702063*^9}, {3.967518903828277*^9, 3.967518992736208*^9}, {
+   3.967519027920754*^9, 3.9675191264711123`*^9}, {3.9675193049195433`*^9, 
+   3.967519306179875*^9}, {3.967519852765259*^9, 3.967519861568206*^9}, {
+   3.973857026854721*^9, 3.973857087084755*^9}, {3.9738583324755383`*^9, 
+   3.9738583340820093`*^9}, 3.9738584017492847`*^9, {3.973858447195215*^9, 
+   3.9738584663398733`*^9}, {3.9738612498083344`*^9, 3.973861255228278*^9}},
+ CellLabel->"In[1]:=",ExpressionUUID->"39e86e13-8fd8-492a-a89a-98aef105b900"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar", " ", "=", " ", "1.868"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"h", " ", "=", " ", "1"}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"m", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"mr", "^", "2"}], " ", "+", " ", 
+        RowBox[{"mi", "^", "2"}]}], ")"}], "^", 
+      RowBox[{"(", 
+       RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"B3", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"2", " ", 
+          RowBox[{"m", "^", "2"}], " ", "Vor"}], ")"}], "/", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"h", "^", "2"}], 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"mr", 
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"ar", "^", "2"}], "-", 
+               RowBox[{"ai", "^", "2"}]}], ")"}]}], "+", 
+            RowBox[{"2", " ", "mi", " ", "ar", " ", "ai"}]}], ")"}]}], 
+         ")"}]}], ")"}], "^", 
+      RowBox[{"(", 
+       RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"A1", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "ar"}], "/", "2"}], " ", "+", " ", 
+     RowBox[{"B3", " ", "ai"}]}]}], ";", " ", 
+   RowBox[{"B1", " ", "=", " ", 
+    RowBox[{
+     RowBox[{"ai", "/", "2"}], " ", "+", " ", 
+     RowBox[{"B3", " ", "ar"}]}]}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"F", "[", 
+     RowBox[{"x1_", ",", "p2_", ",", "mi_", ",", "ai_"}], "]"}], " ", "=", 
+    " ", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"A1", "*", "B1"}], ")"}], " ", 
+     RowBox[{"Exp", "[", 
+      RowBox[{
+       RowBox[{"-", "2"}], 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"A1", "*", 
+          RowBox[{"Abs", "[", "x1", "]"}]}], " ", "+", " ", 
+         RowBox[{"B1", "*", 
+          RowBox[{"Abs", "[", "p2", "]"}]}]}], ")"}]}], "]"}]}]}], ";"}], 
+  "\n", "\n", 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"P1", " ", "=", " ", 
+     RowBox[{"Plot", "[", 
+      RowBox[{
+       RowBox[{"F", "[", 
+        RowBox[{"0", ",", "0", ",", "mi", ",", "1.868"}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"mi", ",", "0", ",", "10"}], "}"}], ",", 
+       RowBox[{"PlotRange", "\[Rule]", "Automatic"}], ",", 
+       RowBox[{"PlotStyle", "\[Rule]", "Purple"}], ",", 
+       RowBox[{"Frame", " ", "->", " ", "True"}], ",", " ", "\n", 
+       RowBox[{"FrameLabel", "\[Rule]", " ", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{
+           "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\)\>\"", ",", " ", "Italic", 
+            ",", " ", "20", ",", " ", 
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}], 
+          ",", 
+          RowBox[{"Style", "[", 
+           RowBox[{
+           "\"\<|\[Psi](0,0)\!\(\*SuperscriptBox[\(|\), \(2\)]\)\>\"", ",", 
+            " ", "Italic", ",", " ", "20", ",", " ", 
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], 
+           "]"}]}], "}"}]}], ",", 
+       RowBox[{"FrameStyle", "\[Rule]", 
+        RowBox[{"Directive", "[", "Black", "]"}]}], ",", "\n", 
+       RowBox[{"FrameTicksStyle", " ", "->", " ", 
+        RowBox[{"Directive", "[", 
+         RowBox[{"Black", ",", " ", "18"}], "]"}]}], ",", "\n", 
+       RowBox[{"BaseStyle", " ", "->", " ", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"FontSize", " ", "->", " ", "18"}], ",", " ", 
+          RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+          RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}]}], "}"}]}], 
+       ",", "\n", 
+       RowBox[{"Axes", " ", "->", " ", "True"}], ",", " ", 
+       RowBox[{"AxesStyle", " ", "->", " ", 
+        RowBox[{"Directive", "[", 
+         RowBox[{"Black", ",", " ", "Dashed"}], "]"}]}], ",", " ", "\n", 
+       RowBox[{"Epilog", "\[Rule]", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"Text", "[", 
+           RowBox[{
+            RowBox[{"Style", "[", 
+             RowBox[{
+             "\"\<\!\(\*SubscriptBox[\(H\), \(2\)]\) (GS)\>\"", ",", "Black", 
+              ",", 
+              RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", 
+              RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", 
+              RowBox[{"FontSize", " ", "->", " ", "18"}]}], "]"}], ",", 
+            RowBox[{"Scaled", "[", 
+             RowBox[{"{", 
+              RowBox[{"0.1", ",", "0.95"}], "}"}], "]"}]}], "]"}], ",", 
+          RowBox[{"Line", "[", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{"0.5038999981877327`", ",", 
+               RowBox[{"-", "40"}]}], "}"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"0.5038999981877327`", ",", "38563.602444000004`"}], 
+              "}"}], ",", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"-", "2"}], ",", "38563.602444000004`"}], "}"}]}], 
+            "}"}], "]"}]}], "}"}]}], ",", 
+       RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}], ";"}], "\n", 
+   "*)"}]}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"x0", " ", "=", " ", "0.5038999981877327"}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"P1", " ", "=", " ", 
+   RowBox[{"Plot", "[", "\n", "   ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"F", "[", 
+       RowBox[{"0", ",", "0", ",", "mi", ",", "1.868"}], "]"}], "/", 
+      RowBox[{"10", "^", "5"}]}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"mi", ",", 
+       RowBox[{"-", "5"}], ",", "20"}], "}"}], ",", "\n", "   ", 
+     RowBox[{"PlotRange", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"-", "5"}], ",", "11"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0", ",", "7"}], "}"}]}], "}"}]}], ",", "\n", "   ", 
+     RowBox[{"PlotStyle", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{"Thick", ",", " ", 
+        RowBox[{"Darker", "[", "Purple", "]"}]}], "}"}]}], ",", "\n", "   ", 
+     RowBox[{"Frame", " ", "->", " ", "True"}], ",", "\n", "   ", 
+     RowBox[{"FrameLabel", " ", "->", " ", 
+      RowBox[{"{", "\n", "     ", 
+       RowBox[{
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) (\[Micro])\>\"", ",", " ", 
+          "Italic", ",", " ", "20", ",", " ", "\n", "       ", 
+          RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}], 
+        ",", "\n", "     ", 
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<|\[Psi](0,0)\\!\\(\\*SuperscriptBox[\\(|\\), \
+\\(2\\)]\\)\[Times] \!\(\*SuperscriptBox[\(10\), \(5\)]\) \>\"", ",", " ", 
+          "Italic", ",", " ", "20", ",", " ", "\n", "       ", 
+          RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}]}], 
+       "\n", "   ", "}"}]}], ",", "\n", "   ", 
+     RowBox[{"FrameStyle", " ", "->", " ", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"Black", ",", " ", "20"}], "]"}]}], ",", "\n", "   ", 
+     RowBox[{"FrameTicksStyle", " ", "->", " ", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"Black", ",", " ", "16", ",", " ", 
+        RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}]}], 
+     ",", "\n", "   ", 
+     RowBox[{"Axes", " ", "->", " ", "False"}], ",", "\n", "   ", 
+     RowBox[{"BaseStyle", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"FontSize", " ", "->", " ", "18"}], ",", " ", 
+        RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+        "\n", "     ", 
+        RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}]}], "}"}]}], 
+     ",", "\n", "   ", 
+     RowBox[{"AxesStyle", " ", "->", " ", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"Black", ",", " ", "Dashed"}], "]"}]}], ",", "\n", "   ", 
+     RowBox[{"Epilog", " ", "->", " ", 
+      RowBox[{"{", "\n", "     ", "\n", "     ", 
+       RowBox[{"(*", " ", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"--", 
+           RowBox[{"-", " ", "Left"}]}], " ", "Region", " ", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"mi", " ", "<", " ", "x0"}], ")"}], " ", "--"}]}], "-"}], 
+        " ", "*)"}], "\n", "     ", 
+       RowBox[{
+        RowBox[{"Text", "[", "\n", "       ", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{
+           "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) < 0.5039\>\"", ",", " ", 
+            "16", ",", " ", "Black", ",", " ", "Italic"}], "]"}], ",", " ", 
+          "\n", "       ", 
+          RowBox[{"Scaled", "[", 
+           RowBox[{"{", 
+            RowBox[{"0.15", ",", " ", "0.05"}], "}"}], "]"}]}], "\n", "     ",
+          "]"}], ",", "\n", "     ", "\n", "     ", 
+        RowBox[{"(*", " ", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"--", 
+            RowBox[{"-", " ", "Right"}]}], " ", "Region", " ", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"mi", " ", ">", " ", "x0"}], ")"}], " ", "--"}]}], "-"}],
+          " ", "*)"}], "\n", "     ", 
+        RowBox[{"Text", "[", "\n", "       ", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{
+           "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) > 0.5039\>\"", ",", " ", 
+            "16", ",", " ", "Black", ",", " ", "Italic"}], "]"}], ",", " ", 
+          "\n", "       ", 
+          RowBox[{"Scaled", "[", 
+           RowBox[{"{", 
+            RowBox[{"0.7", ",", " ", "0.05"}], "}"}], "]"}]}], "\n", "     ", 
+         "]"}], ",", "\n", "     ", 
+        RowBox[{"Text", "[", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{
+           "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\) = \
+\!\(\*SubscriptBox[\(a\), \(r\)]\)\>\"", ",", "Black", ",", 
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", 
+            RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", 
+            RowBox[{"FontSize", " ", "->", " ", "18"}]}], "]"}], ",", 
+          RowBox[{"Scaled", "[", 
+           RowBox[{"{", 
+            RowBox[{"0.1", ",", "0.90"}], "}"}], "]"}]}], "]"}], ",", "\n", 
+        "\n", "     ", 
+        RowBox[{"(*", " ", 
+         RowBox[{
+         "Vertical", " ", "line", " ", "and", " ", "label", " ", "you", " ", 
+          "already", " ", "added"}], " ", "*)"}], "\n", "     ", 
+        RowBox[{"Text", "[", "\n", "       ", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{
+           "\"\<\\!\\(\\*SubscriptBox[\\(H\\), \\(2\\)]\\) (GS)\>\"", ",", 
+            " ", "Black", ",", " ", "\n", "        ", 
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+            RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", " ", 
+            RowBox[{"FontSize", " ", "->", " ", "18"}]}], "]"}], ",", "\n", 
+          "       ", 
+          RowBox[{"Scaled", "[", 
+           RowBox[{"{", 
+            RowBox[{"0.1", ",", " ", "0.95"}], "}"}], "]"}]}], "\n", "     ", 
+         "]"}], ",", "\n", "     ", 
+        RowBox[{"Text", "[", "\n", "    ", 
+         RowBox[{
+          RowBox[{"Style", "[", "\n", "      ", 
+           RowBox[{
+           "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) = \
+\!\(\*SubscriptBox[\(m\), \(r\)]\) = 0.5039\>\"", ",", "\n", "      ", "18", 
+            ",", " ", 
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+            RowBox[{"FontSlant", " ", "->", " ", "\"\<Plain\>\""}]}], "\n", 
+           "    ", "]"}], ",", "\n", "    ", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"x0", " ", "+", " ", "0.35"}], ",", " ", "3.5"}], "}"}], 
+          ",", "               ", 
+          RowBox[{"(*", " ", 
+           RowBox[{"position", " ", "on", " ", "plot"}], " ", "*)"}], "\n", 
+          "    ", 
+          RowBox[{"{", 
+           RowBox[{"0", ",", " ", "0"}], "}"}], ",", "            ", 
+          RowBox[{"(*", " ", 
+           RowBox[{
+           "move", " ", "left", " ", "from", " ", "the", " ", "line"}], " ", 
+           "*)"}], "\n", "    ", 
+          RowBox[{"{", 
+           RowBox[{"0", ",", " ", "1"}], "}"}]}], "                ", 
+         RowBox[{"(*", " ", 
+          RowBox[{
+           RowBox[{"rotate", " ", "vertically"}], ",", " ", "upright"}], " ", 
+          "*)"}], "\n", "   ", "]"}], ",", "\n", "     ", 
+        RowBox[{"{", 
+         RowBox[{
+         "Black", ",", " ", "Thick", ",", " ", "Dashed", ",", "\n", "     ", 
+          RowBox[{"Line", "[", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{"x0", ",", " ", "0"}], "}"}], ",", " ", 
+             RowBox[{"{", 
+              RowBox[{"x0", ",", " ", "7"}], "}"}]}], "}"}], "]"}]}], "\n", 
+         "   ", "}"}]}], "\n", "   ", "}"}]}], ",", "\n", "   ", 
+     RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "\n", "]"}]}], "\n", 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P10", " ", "=", " ", 
+    RowBox[{"Plot", "[", 
+     RowBox[{
+      RowBox[{"F", "[", 
+       RowBox[{"0", ",", "0", ",", "mi", ",", "1.868"}], "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"mi", ",", "0", ",", "10"}], "}"}], ",", 
+      RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+      RowBox[{"PlotStyle", "\[Rule]", "Purple"}], ",", 
+      RowBox[{"Frame", " ", "->", " ", "True"}], ",", " ", 
+      RowBox[{"FrameStyle", "\[Rule]", 
+       RowBox[{"Directive", "[", "Black", "]"}]}], ",", 
+      RowBox[{"FrameLabel", "\[Rule]", " ", "None"}], ",", " ", 
+      RowBox[{"TicksStyle", "\[Rule]", 
+       RowBox[{"Directive", "[", "Black", "]"}]}], ",", "\n", 
+      RowBox[{"Axes", " ", "->", " ", "False"}], ",", " ", 
+      RowBox[{"ImageSize", "\[Rule]", "200"}]}], "]"}]}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"Show", "[", "\n", "  ", 
+   RowBox[{"P1", ",", "\n", "  ", 
+    RowBox[{"Graphics", "[", "\n", "    ", 
+     RowBox[{"Inset", "[", 
+      RowBox[{"P10", ",", " ", 
+       RowBox[{"Scaled", "[", 
+        RowBox[{"{", 
+         RowBox[{"0.78", ",", " ", "0.8"}], "}"}], "]"}]}], "]"}], "  ", "\n",
+      "  ", "]"}]}], "\n", "]"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P2", " ", "=", " ", 
+    RowBox[{"Plot", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"F", "[", 
+        RowBox[{"0", ",", "0", ",", "0.5039", ",", "ai"}], "]"}], "/", 
+       RowBox[{"10", "^", "5"}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"ai", ",", "0", ",", "10"}], "}"}], ",", 
+      RowBox[{"PlotRange", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"0", ",", "5"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"-", "2"}], ",", "3"}], "}"}]}], "}"}]}], ",", 
+      RowBox[{"PlotStyle", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"Thick", ",", " ", 
+         RowBox[{"Darker", "[", "Red", "]"}]}], "}"}]}], ",", 
+      RowBox[{"Frame", " ", "->", " ", "True"}], ",", " ", "\n", 
+      RowBox[{"FrameLabel", "\[Rule]", " ", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Style", "[", 
+          RowBox[{
+          "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\) (\!\(\*SuperscriptBox[\(\
+\[Angstrom]\), \(-1\)]\))\>\"", ",", " ", "Italic", ",", " ", "20", ",", " ", 
+           
+           RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}], 
+         ",", 
+         RowBox[{"Style", "[", 
+          RowBox[{
+          "\"\<|\[Psi](0,0)\!\(\*SuperscriptBox[\(|\), \(2\)]\)\[Times] \
+\!\(\*SuperscriptBox[\(10\), \(5\)]\)\>\"", ",", " ", "Italic", ",", " ", 
+           "20", ",", " ", 
+           RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}]}],
+         "}"}]}], ",", 
+      RowBox[{"FrameStyle", "\[Rule]", 
+       RowBox[{"Directive", "[", "Black", "]"}]}], ",", "\n", 
+      RowBox[{"FrameTicksStyle", " ", "->", " ", 
+       RowBox[{"Directive", "[", 
+        RowBox[{"Black", ",", " ", "18"}], "]"}]}], ",", "\n", 
+      RowBox[{"BaseStyle", " ", "->", " ", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"FontSize", " ", "->", " ", "18"}], ",", " ", 
+         RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+         RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}]}], "}"}]}], 
+      ",", "\n", 
+      RowBox[{"Axes", " ", "->", " ", "True"}], ",", " ", 
+      RowBox[{"AxesStyle", " ", "->", " ", 
+       RowBox[{"Directive", "[", 
+        RowBox[{"Thick", ",", " ", "Black", ",", " ", "Dashed"}], "]"}]}], 
+      ",", " ", "\n", 
+      RowBox[{"Epilog", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Text", "[", 
+          RowBox[{
+           RowBox[{"Style", "[", 
+            RowBox[{
+            "\"\<\!\(\*SubscriptBox[\(H\), \(2\)]\) (GS)\>\"", ",", "Black", 
+             ",", 
+             RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", 
+             RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", 
+             RowBox[{"FontSize", " ", "->", " ", "18"}]}], "]"}], ",", 
+           RowBox[{"Scaled", "[", 
+            RowBox[{"{", 
+             RowBox[{"0.1", ",", "0.95"}], "}"}], "]"}]}], "]"}], ",", 
+         RowBox[{"Text", "[", 
+          RowBox[{
+           RowBox[{"Style", "[", 
+            RowBox[{
+            "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) = \
+\!\(\*SubscriptBox[\(m\), \(r\)]\)\>\"", ",", "Black", ",", 
+             RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", 
+             RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", 
+             RowBox[{"FontSize", " ", "->", " ", "18"}]}], "]"}], ",", 
+           RowBox[{"Scaled", "[", 
+            RowBox[{"{", 
+             RowBox[{"0.1", ",", "0.90"}], "}"}], "]"}]}], "]"}]}], "}"}]}], 
+      ",", 
+      RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P20", " ", "=", " ", 
+    RowBox[{"Plot", "[", 
+     RowBox[{
+      RowBox[{"F", "[", 
+       RowBox[{"0", ",", "0", ",", "0.5039", ",", "ai"}], "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"ai", ",", "0", ",", "10"}], "}"}], ",", 
+      RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+      RowBox[{"PlotStyle", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"Thick", ",", " ", 
+         RowBox[{"Darker", "[", "Red", "]"}]}], "}"}]}], ",", 
+      RowBox[{"Frame", " ", "->", " ", "True"}], ",", " ", 
+      RowBox[{"FrameStyle", "\[Rule]", 
+       RowBox[{"Directive", "[", "Black", "]"}]}], ",", 
+      RowBox[{"FrameLabel", "\[Rule]", " ", "None"}], ",", " ", 
+      RowBox[{"TicksStyle", "\[Rule]", 
+       RowBox[{"Directive", "[", "Black", "]"}]}], ",", "\n", 
+      RowBox[{"Axes", " ", "->", " ", "False"}], ",", " ", 
+      RowBox[{"ImageSize", "\[Rule]", "200"}]}], "]"}]}], ";"}], "\n"}], "\n", 
+ RowBox[{"Show", "[", "\n", "  ", 
+  RowBox[{"P2", ",", "\n", "  ", 
+   RowBox[{"Graphics", "[", "\n", "    ", 
+    RowBox[{"Inset", "[", 
+     RowBox[{"P20", ",", " ", 
+      RowBox[{"Scaled", "[", 
+       RowBox[{"{", 
+        RowBox[{"0.77", ",", " ", "0.2"}], "}"}], "]"}]}], "]"}], "  ", "\n", 
+    "  ", "]"}]}], "\n", "]"}]}], "Code",
+ CellChangeTimes->{{3.96751992999678*^9, 3.967519984746311*^9}, {
+   3.967520211105319*^9, 3.9675202712743807`*^9}, {3.967520458795336*^9, 
+   3.967520546063964*^9}, {3.967520589364588*^9, 3.967520596449431*^9}, {
+   3.967520638800592*^9, 3.96752077784691*^9}, {3.967520824713049*^9, 
+   3.967520835646687*^9}, {3.967520923790285*^9, 3.967520924420331*^9}, {
+   3.967520960447425*^9, 3.967521027613164*^9}, {3.967521098809566*^9, 
+   3.967521136332308*^9}, {3.9675211664375057`*^9, 3.967521307356148*^9}, {
+   3.967521374127159*^9, 3.967521501828533*^9}, {3.967521535156591*^9, 
+   3.9675217900839233`*^9}, 3.9675219032373466`*^9, {3.96752213775885*^9, 
+   3.9675221563602247`*^9}, {3.9675221902395983`*^9, 3.967522307079505*^9}, {
+   3.973852159695498*^9, 3.9738521734241133`*^9}, {3.9738522425074673`*^9, 
+   3.9738523382663403`*^9}, {3.973852380826149*^9, 3.973852415080966*^9}, {
+   3.9738524700590143`*^9, 3.973852632697605*^9}, {3.973854847541402*^9, 
+   3.973854887091095*^9}, {3.973855753275322*^9, 3.9738557908451977`*^9}, {
+   3.973856173303933*^9, 3.973856173633678*^9}, {3.9738566039602547`*^9, 
+   3.973856611038364*^9}, {3.9738575669657917`*^9, 3.973857570311961*^9}, {
+   3.97385760497512*^9, 3.9738577142170143`*^9}, {3.9738613187962637`*^9, 
+   3.973861378575015*^9}, {3.973861412214878*^9, 3.9738614623816032`*^9}, {
+   3.973861527146851*^9, 3.97386154697077*^9}, {3.973861603056666*^9, 
+   3.9738616664145527`*^9}},
+ CellLabel->"In[77]:=",ExpressionUUID->"9b2aa68e-16af-471f-b804-4d090aeaaa9d"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar", " ", "=", " ", "1.868"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"h", " ", "=", " ", "1"}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"m", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"mr", "^", "2"}], " ", "+", " ", 
+        RowBox[{"mi", "^", "2"}]}], ")"}], "^", 
+      RowBox[{"(", 
+       RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"B3", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"2", " ", 
+          RowBox[{"m", "^", "2"}], " ", "Vor"}], ")"}], "/", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"h", "^", "2"}], 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"mr", 
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"ar", "^", "2"}], "-", 
+               RowBox[{"ai", "^", "2"}]}], ")"}]}], "+", 
+            RowBox[{"2", " ", "mi", " ", "ar", " ", "ai"}]}], ")"}]}], 
+         ")"}]}], ")"}], "^", 
+      RowBox[{"(", 
+       RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"A1", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "ar"}], "/", "2"}], " ", "+", " ", 
+     RowBox[{"B3", " ", "ai"}]}]}], ";", " ", 
+   RowBox[{"B1", " ", "=", " ", 
+    RowBox[{
+     RowBox[{"ai", "/", "2"}], " ", "+", " ", 
+     RowBox[{"B3", " ", "ar"}]}]}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"F", "[", 
+    RowBox[{"x1_", ",", "p2_", ",", "mi_", ",", "ai_"}], "]"}], " ", "=", " ", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"A1", "*", "B1"}], ")"}], " ", 
+    RowBox[{"Exp", "[", 
+     RowBox[{
+      RowBox[{"-", "2"}], 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"A1", "*", 
+         RowBox[{"Abs", "[", "x1", "]"}]}], " ", "+", " ", 
+        RowBox[{"B1", "*", 
+         RowBox[{"Abs", "[", "p2", "]"}]}]}], ")"}]}], "]"}]}]}], ";"}], "\n", 
+ RowBox[{"FindMinimum", "[", 
+  RowBox[{
+   RowBox[{"F", "[", 
+    RowBox[{"0", ",", "0", ",", "mi", ",", "1.868"}], "]"}], ",", "mi"}], 
+  "]"}], "\n", 
+ RowBox[{"FindMaximum", "[", 
+  RowBox[{
+   RowBox[{"Real", "[", 
+    RowBox[{"F", "[", 
+     RowBox[{"0", ",", "0", ",", "0.5039", ",", "ai"}], "]"}], "]"}], ",", 
+   "ai"}], "]"}], "\n", 
+ RowBox[{"Limit", "[", 
+  RowBox[{
+   RowBox[{"F", "[", 
+    RowBox[{"0", ",", "0", ",", "0.5039", ",", "ai"}], "]"}], ",", 
+   RowBox[{"ai", "\[Rule]", " ", "4.5097"}]}], "]"}]}], "Code",
+ CellChangeTimes->{{3.973844722983451*^9, 3.973844760132605*^9}, {
+  3.973844936750153*^9, 3.973844977088871*^9}, {3.9752052649865313`*^9, 
+  3.97520526726402*^9}, {3.975205338950362*^9, 3.975205463228413*^9}, {
+  3.9752055082453117`*^9, 3.9752055881851807`*^9}},
+ CellLabel->
+  "In[200]:=",ExpressionUUID->"aa34fce8-8538-4426-85f3-342a82306076"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"h", " ", "=", " ", "1"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor1", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr1", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar1", " ", "=", " ", "1.868"}], ";", " ", 
+  RowBox[{"ai1", " ", "=", " ", "1.868"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor2", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr2", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar2", " ", "=", " ", "1.868"}], ";", " ", 
+  RowBox[{"ai2", " ", "=", " ", 
+   RowBox[{"2", "*", "1.868"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor3", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr3", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar3", " ", "=", " ", "1.868"}], ";", " ", 
+  RowBox[{"ai3", " ", "=", " ", 
+   RowBox[{"4", "*", "1.868"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor4", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr4", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar4", " ", "=", " ", "1.868"}], ";", " ", 
+  RowBox[{"ai4", " ", "=", " ", 
+   RowBox[{"6", "*", "1.868"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"m1", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr1", "^", "2"}], " ", "+", " ", 
+       RowBox[{"mi1", "^", "2"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"m2", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr2", "^", "2"}], " ", "+", " ", 
+       RowBox[{"mi2", "^", "2"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"m3", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr3", "^", "2"}], " ", "+", " ", 
+       RowBox[{"mi3", "^", "2"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"m4", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"mr4", "^", "2"}], " ", "+", " ", 
+        RowBox[{"mi4", "^", "2"}]}], ")"}], "^", 
+      RowBox[{"(", 
+       RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"B31", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"2", " ", 
+         RowBox[{"m1", "^", "2"}], " ", "Vor1"}], ")"}], "/", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"h", "^", "2"}], 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"mr1", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"ar1", "^", "2"}], "-", 
+              RowBox[{"ai1", "^", "2"}]}], ")"}]}], "+", 
+           RowBox[{"2", " ", "mi1", " ", "ar1", " ", "ai1"}]}], ")"}]}], 
+        ")"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"B32", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"2", " ", 
+         RowBox[{"m2", "^", "2"}], " ", "Vor2"}], ")"}], "/", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"h", "^", "2"}], 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"mr2", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"ar2", "^", "2"}], "-", 
+              RowBox[{"ai2", "^", "2"}]}], ")"}]}], "+", 
+           RowBox[{"2", " ", "mi2", " ", "ar2", " ", "ai2"}]}], ")"}]}], 
+        ")"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"B33", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"2", " ", 
+         RowBox[{"m3", "^", "2"}], " ", "Vor3"}], ")"}], "/", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"h", "^", "2"}], 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"mr3", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"ar3", "^", "2"}], "-", 
+              RowBox[{"ai3", "^", "2"}]}], ")"}]}], "+", 
+           RowBox[{"2", " ", "mi3", " ", "ar3", " ", "ai3"}]}], ")"}]}], 
+        ")"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"B34", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"2", " ", 
+          RowBox[{"m4", "^", "2"}], " ", "Vor4"}], ")"}], "/", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"h", "^", "2"}], 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"mr4", 
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"ar4", "^", "2"}], "-", 
+               RowBox[{"ai4", "^", "2"}]}], ")"}]}], "+", 
+            RowBox[{"2", " ", "mi4", " ", "ar4", " ", "ai4"}]}], ")"}]}], 
+         ")"}]}], ")"}], "^", 
+      RowBox[{"(", 
+       RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"A11", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "ar1"}], "/", "2"}], " ", "+", " ", 
+    RowBox[{"B31", " ", "ai1"}]}]}], ";", " ", 
+  RowBox[{"B11", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"ai1", "/", "2"}], " ", "+", " ", 
+    RowBox[{"B31", " ", "ar1"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"A12", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "ar2"}], "/", "2"}], " ", "+", " ", 
+    RowBox[{"B32", " ", "ai2"}]}]}], ";", " ", 
+  RowBox[{"B12", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"ai2", "/", "2"}], " ", "+", " ", 
+    RowBox[{"B32", " ", "ar2"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"A13", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "ar3"}], "/", "2"}], " ", "+", " ", 
+    RowBox[{"B33", " ", "ai3"}]}]}], ";", " ", 
+  RowBox[{"B13", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"ai3", "/", "2"}], " ", "+", " ", 
+    RowBox[{"B33", " ", "ar3"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"A14", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "ar4"}], "/", "2"}], " ", "+", " ", 
+     RowBox[{"B34", " ", "ai4"}]}]}], ";", " ", 
+   RowBox[{"B14", " ", "=", " ", 
+    RowBox[{
+     RowBox[{"ai4", "/", "2"}], " ", "+", " ", 
+     RowBox[{"B34", " ", "ar4"}]}]}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"F1", "[", 
+    RowBox[{"x1_", ",", "p2_", ",", "mi1_"}], "]"}], " ", "=", " ", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"A11", "*", "B11"}], ")"}], " ", 
+    RowBox[{"Exp", "[", 
+     RowBox[{
+      RowBox[{"-", "2"}], 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"A11", "*", 
+         RowBox[{"Abs", "[", "x1", "]"}]}], " ", "+", " ", 
+        RowBox[{"B11", "*", 
+         RowBox[{"Abs", "[", "p2", "]"}]}]}], ")"}]}], "]"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"F2", "[", 
+    RowBox[{"x1_", ",", "p2_", ",", "mi2_"}], "]"}], " ", "=", " ", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"A12", "*", "B12"}], ")"}], " ", 
+    RowBox[{"Exp", "[", 
+     RowBox[{
+      RowBox[{"-", "2"}], 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"A12", "*", 
+         RowBox[{"Abs", "[", "x1", "]"}]}], " ", "+", " ", 
+        RowBox[{"B12", "*", 
+         RowBox[{"Abs", "[", "p2", "]"}]}]}], ")"}]}], "]"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"F3", "[", 
+    RowBox[{"x1_", ",", "p2_", ",", "mi3_"}], "]"}], " ", "=", " ", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"A13", "*", "B13"}], ")"}], " ", 
+    RowBox[{"Exp", "[", 
+     RowBox[{
+      RowBox[{"-", "2"}], 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"A13", "*", 
+         RowBox[{"Abs", "[", "x1", "]"}]}], " ", "+", " ", 
+        RowBox[{"B13", "*", 
+         RowBox[{"Abs", "[", "p2", "]"}]}]}], ")"}]}], "]"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"F4", "[", 
+     RowBox[{"x1_", ",", "p2_", ",", "mi4_"}], "]"}], " ", "=", " ", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"A14", "*", "B14"}], ")"}], " ", 
+     RowBox[{"Exp", "[", 
+      RowBox[{
+       RowBox[{"-", "2"}], 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"A14", "*", 
+          RowBox[{"Abs", "[", "x1", "]"}]}], " ", "+", " ", 
+         RowBox[{"B14", "*", 
+          RowBox[{"Abs", "[", "p2", "]"}]}]}], ")"}]}], "]"}]}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"colors", " ", "=", " ", 
+    RowBox[{"{", "\n", "   ", 
+     RowBox[{
+      RowBox[{"RGBColor", "[", 
+       RowBox[{"0.8", ",", " ", "0.1", ",", " ", "0.1"}], "]"}], ",", "   ", 
+      RowBox[{"(*", " ", 
+       RowBox[{"deep", " ", "red"}], " ", "*)"}], "\n", "   ", 
+      RowBox[{"RGBColor", "[", 
+       RowBox[{"0.1", ",", " ", "0.5", ",", " ", "0.9"}], "]"}], ",", "   ", 
+      RowBox[{"(*", " ", "blue", " ", "*)"}], "\n", "   ", 
+      RowBox[{"RGBColor", "[", 
+       RowBox[{"0.4", ",", " ", "0.2", ",", " ", "0.7"}], "]"}], ",", "   ", 
+      RowBox[{"(*", " ", "purple", " ", "*)"}], "\n", "   ", 
+      RowBox[{"RGBColor", "[", 
+       RowBox[{"0.1", ",", " ", "0.7", ",", " ", "0.2"}], "]"}]}], "    ", 
+     RowBox[{"(*", " ", "green", " ", "*)"}], "\n", "}"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P11", " ", "=", " ", 
+    RowBox[{"Plot", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"F1", "[", 
+        RowBox[{"0", ",", "0", ",", "mi"}], "]"}], "/", 
+       RowBox[{"10", "^", "5"}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"mi", ",", "0", ",", "10"}], "}"}], ",", 
+      RowBox[{"PlotRange", "->", "All"}], ",", "\n", "  ", 
+      RowBox[{"PlotStyle", "->", 
+       RowBox[{"{", 
+        RowBox[{"Thick", ",", " ", 
+         RowBox[{"colors", "[", 
+          RowBox[{"[", "1", "]"}], "]"}]}], "}"}]}], ",", "\n", "  ", 
+      RowBox[{"ImageSize", "->", "600"}]}], "\n", "]"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P12", " ", "=", " ", 
+    RowBox[{"Plot", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"F2", "[", 
+        RowBox[{"0", ",", "0", ",", "mi"}], "]"}], "/", 
+       RowBox[{"10", "^", "5"}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"mi", ",", "0", ",", "10"}], "}"}], ",", 
+      RowBox[{"PlotRange", "->", "All"}], ",", "\n", "  ", 
+      RowBox[{"PlotStyle", "->", 
+       RowBox[{"{", 
+        RowBox[{"Thick", ",", " ", 
+         RowBox[{"colors", "[", 
+          RowBox[{"[", "2", "]"}], "]"}]}], "}"}]}], ",", 
+      RowBox[{"ImageSize", "->", "600"}]}], "]"}]}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P13", " ", "=", " ", 
+    RowBox[{"Plot", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"F3", "[", 
+        RowBox[{"0", ",", "0", ",", "mi"}], "]"}], "/", 
+       RowBox[{"10", "^", "5"}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"mi", ",", "0", ",", "10"}], "}"}], ",", 
+      RowBox[{"PlotRange", "->", "All"}], ",", "\n", "  ", 
+      RowBox[{"PlotStyle", "->", 
+       RowBox[{"{", 
+        RowBox[{"Thick", ",", " ", 
+         RowBox[{"colors", "[", 
+          RowBox[{"[", "3", "]"}], "]"}]}], "}"}]}], ",", 
+      RowBox[{"ImageSize", "->", "600"}]}], "]"}]}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P14", " ", "=", " ", 
+    RowBox[{"Plot", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"F4", "[", 
+        RowBox[{"0", ",", "0", ",", "mi"}], "]"}], "/", 
+       RowBox[{"10", "^", "5"}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"mi", ",", "0", ",", "10"}], "}"}], ",", 
+      RowBox[{"PlotRange", "->", "All"}], ",", "\n", "  ", 
+      RowBox[{"PlotStyle", "->", 
+       RowBox[{"{", 
+        RowBox[{"Thick", ",", " ", 
+         RowBox[{"colors", "[", 
+          RowBox[{"[", "4", "]"}], "]"}]}], "}"}]}], ",", 
+      RowBox[{"ImageSize", "->", "600"}]}], "]"}]}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"P1", " ", "=", " ", 
+   RowBox[{"Legended", "[", 
+    RowBox[{
+     RowBox[{"Show", "[", 
+      RowBox[{
+       RowBox[{"{", " ", 
+        RowBox[{"P11", ",", " ", "P12", ",", " ", "P13", ",", "  ", "P14"}], 
+        "}"}], ",", 
+       RowBox[{"PlotRange", "\[Rule]", " ", "Automatic"}], ",", 
+       RowBox[{"Axes", "\[Rule]", " ", "False"}], ",", 
+       RowBox[{"Frame", "\[Rule]", "True"}], ",", "\n", 
+       RowBox[{"FrameLabel", " ", "->", " ", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{
+           "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) (\[Micro])\>\"", ",", " ", 
+            "Italic", ",", " ", "20", ",", " ", 
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}], 
+          ",", 
+          RowBox[{"Style", "[", 
+           RowBox[{
+           "\"\<|\[Psi](0,0)\!\(\*SuperscriptBox[\(|\), \(2\)]\) \[Times] \
+\!\(\*SuperscriptBox[\(10\), \(5\)]\) \>\"", ",", " ", "Italic", ",", " ", 
+            "20", ",", " ", 
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], 
+           "]"}]}], "}"}]}], ",", "\n", 
+       RowBox[{"FrameStyle", " ", "->", " ", 
+        RowBox[{"Directive", "[", 
+         RowBox[{"Black", ",", " ", 
+          RowBox[{"Thickness", "[", "0.002", "]"}]}], "]"}]}], ",", "\n", " ", 
+       RowBox[{"FrameTicksStyle", " ", "->", " ", 
+        RowBox[{"Directive", "[", 
+         RowBox[{"Black", ",", " ", "18"}], "]"}]}], ",", "\n", " ", 
+       RowBox[{"BaseStyle", " ", "->", " ", 
+        RowBox[{"{", "\n", "   ", 
+         RowBox[{
+          RowBox[{"FontSize", " ", "->", " ", "18"}], ",", " ", "\n", "   ", 
+          RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+          "\n", "   ", 
+          RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}]}], "\n", 
+         " ", "}"}]}], ",", 
+       RowBox[{"Epilog", "->", 
+        RowBox[{"{", 
+         RowBox[{"Text", "[", 
+          RowBox[{
+           RowBox[{"Style", "[", 
+            RowBox[{
+            "\"\<\\!\\(\\*SubscriptBox[\\(H\\), \\(2\\)]\\) (GS)\>\"", ",", 
+             "\n", "    ", "Black", ",", " ", 
+             RowBox[{"FontFamily", "->", "\"\<Times\>\""}], ",", " ", 
+             RowBox[{"FontSlant", "->", "\"\<Italic\>\""}], ",", " ", 
+             RowBox[{"FontSize", "->", "18"}]}], "]"}], ",", "\n", "    ", 
+           RowBox[{"Scaled", "[", 
+            RowBox[{"{", 
+             RowBox[{"0.5", ",", "0.95"}], "}"}], "]"}]}], "]"}], "}"}]}]}], 
+      "]"}], ",", "\n", 
+     RowBox[{"Placed", "[", 
+      RowBox[{
+       RowBox[{"LineLegend", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"colors", "[", 
+            RowBox[{"[", "1", "]"}], "]"}], ",", 
+           RowBox[{"colors", "[", 
+            RowBox[{"[", "2", "]"}], "]"}], ",", 
+           RowBox[{"colors", "[", 
+            RowBox[{"[", "3", "]"}], "]"}], ",", " ", 
+           RowBox[{"colors", "[", 
+            RowBox[{"[", "4", "]"}], "]"}]}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{
+          "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\) = \!\(\*SubscriptBox[\(a\), \
+\(r\)]\)\>\"", ",", 
+           "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\) = \
+2\!\(\*SubscriptBox[\(a\), \(r\)]\)\>\"", ",", 
+           
+           "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\) = \
+4\!\(\*SubscriptBox[\(a\), \(r\)]\)\>\"", ",", 
+           "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\) = \
+6\!\(\*SubscriptBox[\(a\), \(r\)]\)\>\""}], "}"}], ",", 
+         RowBox[{"LabelStyle", "\[Rule]", 
+          RowBox[{"Directive", "[", 
+           RowBox[{"Black", ",", 
+            RowBox[{"FontSize", "\[Rule]", "16"}], ",", 
+            RowBox[{"FontFamily", "\[Rule]", "\"\<Times\>\""}], ",", 
+            RowBox[{"FontSlant", "\[Rule]", "\"\<Italic\>\""}]}], "]"}]}]}], 
+        "]"}], ",", 
+       RowBox[{"Scaled", "[", 
+        RowBox[{"{", 
+         RowBox[{"0.9", ",", "0.82"}], "}"}], "]"}]}], "]"}]}], "]"}]}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P10", " ", "=", " ", 
+    RowBox[{"Show", "[", 
+     RowBox[{
+      RowBox[{"{", " ", 
+       RowBox[{"P11", ",", " ", "P12", ",", " ", "P13", ",", "  ", "P14"}], 
+       "}"}], ",", 
+      RowBox[{"PlotRange", "\[Rule]", " ", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"0", ",", "4"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"0", ",", "100"}], "}"}]}], "}"}]}], ",", 
+      RowBox[{"PlotStyle", "\[Rule]", "Red"}], ",", 
+      RowBox[{"Frame", " ", "->", " ", "True"}], ",", " ", 
+      RowBox[{"FrameStyle", "\[Rule]", 
+       RowBox[{"Directive", "[", "Black", "]"}]}], ",", 
+      RowBox[{"FrameLabel", "\[Rule]", " ", "None"}], ",", " ", 
+      RowBox[{"TicksStyle", "\[Rule]", 
+       RowBox[{"Directive", "[", "Black", "]"}]}], ",", "\n", 
+      RowBox[{"Axes", " ", "->", " ", "False"}], ",", " ", 
+      RowBox[{"ImageSize", "\[Rule]", "200"}]}], "]"}]}], ";"}], "\n"}], "\n", 
+ RowBox[{"Show", "[", "\n", "  ", 
+  RowBox[{"P1", ",", "\n", "  ", 
+   RowBox[{"Graphics", "[", "\n", "    ", 
+    RowBox[{"Inset", "[", 
+     RowBox[{"P10", ",", " ", 
+      RowBox[{"Scaled", "[", 
+       RowBox[{"{", 
+        RowBox[{"0.5", ",", " ", "0.68"}], "}"}], "]"}]}], "]"}], "  ", "\n", 
+    "  ", "]"}]}], "\n", "]"}]}], "Code",
+ CellChangeTimes->{
+  3.971311052621849*^9, {3.971311205827403*^9, 3.97131133391432*^9}, {
+   3.9713113644688396`*^9, 3.971311502941977*^9}, {3.971311591650029*^9, 
+   3.971311674581828*^9}, {3.971311717804888*^9, 3.971311729683321*^9}, {
+   3.9713117951833477`*^9, 3.971311826504417*^9}, {3.971311907585134*^9, 
+   3.971311913258829*^9}, {3.9738364406347637`*^9, 3.973836441559825*^9}, {
+   3.9738560998319397`*^9, 3.973856138426447*^9}, {3.9738561830171824`*^9, 
+   3.973856192334502*^9}, {3.9738571575542088`*^9, 3.973857158749729*^9}, {
+   3.973857762567202*^9, 3.9738577635282097`*^9}, {3.973857821858612*^9, 
+   3.9738578296954107`*^9}, {3.973857932563828*^9, 3.973858021348053*^9}, {
+   3.973858088583898*^9, 3.9738581298433027`*^9}, {3.973858167193061*^9, 
+   3.973858187938645*^9}, {3.9752117018237057`*^9, 3.9752117580773277`*^9}, {
+   3.975211811325603*^9, 3.975211898765836*^9}, {3.975211942254058*^9, 
+   3.975211993691609*^9}},
+ CellLabel->
+  "In[294]:=",ExpressionUUID->"99866c0d-42bc-44f2-b6e3-eb00339b6cf1"],
+
+Cell[BoxData[{
+ RowBox[{"FindMinimum", "[", 
+  RowBox[{
+   RowBox[{"F1", "[", 
+    RowBox[{"0", ",", "0", ",", "mi"}], "]"}], ",", "mi"}], "]"}], "\n", 
+ RowBox[{"FindMinimum", "[", 
+  RowBox[{
+   RowBox[{"F2", "[", 
+    RowBox[{"0", ",", "0", ",", "mi"}], "]"}], ",", "mi"}], "]"}], "\n", 
+ RowBox[{"FindMinimum", "[", 
+  RowBox[{
+   RowBox[{"F3", "[", 
+    RowBox[{"0", ",", "0", ",", "mi"}], "]"}], ",", "mi"}], "]"}], "\n", 
+ RowBox[{"FindMinimum", "[", 
+  RowBox[{
+   RowBox[{"F4", "[", 
+    RowBox[{"0", ",", "0", ",", "mi"}], "]"}], ",", "mi"}], "]"}], "\n", 
+ RowBox[{"Limit", "[", 
+  RowBox[{
+   RowBox[{"F1", "[", 
+    RowBox[{"0", ",", "0", ",", "mi"}], "]"}], ",", 
+   RowBox[{"ai", "\[Rule]", " ", "0"}]}], "]"}]}], "Code",
+ CellChangeTimes->{{3.9738563860883627`*^9, 3.973856435619808*^9}, {
+  3.975211636475897*^9, 
+  3.975211661466654*^9}},ExpressionUUID->"9eaf310c-7137-4bb2-9dcd-\
+1c3410928ed1"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"h", " ", "=", " ", "1"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor1", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr1", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar1", " ", "=", " ", "1.868"}], ";", " ", 
+  RowBox[{"mi1", " ", "=", " ", "0.5039"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor2", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr2", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar2", " ", "=", " ", "1.868"}], ";", " ", 
+  RowBox[{"mi2", " ", "=", " ", 
+   RowBox[{"2", "*", "0.5039"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor3", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr3", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar3", " ", "=", " ", "1.868"}], ";", " ", 
+  RowBox[{"mi3", " ", "=", " ", 
+   RowBox[{"4", "*", "0.5039"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor4", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr4", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar4", " ", "=", " ", "1.868"}], ";", " ", 
+  RowBox[{"mi4", " ", "=", " ", 
+   RowBox[{"6", "*", "0.5039"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"m1", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr1", "^", "2"}], " ", "+", " ", 
+       RowBox[{"mi1", "^", "2"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"m2", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr2", "^", "2"}], " ", "+", " ", 
+       RowBox[{"mi2", "^", "2"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"m3", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr3", "^", "2"}], " ", "+", " ", 
+       RowBox[{"mi3", "^", "2"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"m4", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr4", "^", "2"}], " ", "+", " ", 
+       RowBox[{"mi4", "^", "2"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"B31", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"2", " ", 
+         RowBox[{"m1", "^", "2"}], " ", "Vor1"}], ")"}], "/", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"h", "^", "2"}], 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"mr1", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"ar1", "^", "2"}], "-", 
+              RowBox[{"ai1", "^", "2"}]}], ")"}]}], "+", 
+           RowBox[{"2", " ", "mi1", " ", "ar1", " ", "ai1"}]}], ")"}]}], 
+        ")"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"B32", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"2", " ", 
+         RowBox[{"m2", "^", "2"}], " ", "Vor2"}], ")"}], "/", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"h", "^", "2"}], 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"mr2", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"ar2", "^", "2"}], "-", 
+              RowBox[{"ai2", "^", "2"}]}], ")"}]}], "+", 
+           RowBox[{"2", " ", "mi2", " ", "ar2", " ", "ai2"}]}], ")"}]}], 
+        ")"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"B33", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"2", " ", 
+         RowBox[{"m3", "^", "2"}], " ", "Vor3"}], ")"}], "/", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"h", "^", "2"}], 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"mr3", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"ar3", "^", "2"}], "-", 
+              RowBox[{"ai3", "^", "2"}]}], ")"}]}], "+", 
+           RowBox[{"2", " ", "mi3", " ", "ar3", " ", "ai3"}]}], ")"}]}], 
+        ")"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"B34", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"2", " ", 
+          RowBox[{"m4", "^", "2"}], " ", "Vor4"}], ")"}], "/", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"h", "^", "2"}], 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"mr4", 
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"ar4", "^", "2"}], "-", 
+               RowBox[{"ai4", "^", "2"}]}], ")"}]}], "+", 
+            RowBox[{"2", " ", "mi4", " ", "ar4", " ", "ai4"}]}], ")"}]}], 
+         ")"}]}], ")"}], "^", 
+      RowBox[{"(", 
+       RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"A11", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "ar1"}], "/", "2"}], " ", "+", " ", 
+    RowBox[{"B31", " ", "ai1"}]}]}], ";", " ", 
+  RowBox[{"B11", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"ai1", "/", "2"}], " ", "+", " ", 
+    RowBox[{"B31", " ", "ar1"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"A12", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "ar2"}], "/", "2"}], " ", "+", " ", 
+    RowBox[{"B32", " ", "ai2"}]}]}], ";", " ", 
+  RowBox[{"B12", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"ai2", "/", "2"}], " ", "+", " ", 
+    RowBox[{"B32", " ", "ar2"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"A13", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "ar3"}], "/", "2"}], " ", "+", " ", 
+    RowBox[{"B33", " ", "ai3"}]}]}], ";", " ", 
+  RowBox[{"B13", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"ai3", "/", "2"}], " ", "+", " ", 
+    RowBox[{"B33", " ", "ar3"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"A14", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "ar4"}], "/", "2"}], " ", "+", " ", 
+     RowBox[{"B34", " ", "ai4"}]}]}], ";", " ", 
+   RowBox[{"B14", " ", "=", " ", 
+    RowBox[{
+     RowBox[{"ai4", "/", "2"}], " ", "+", " ", 
+     RowBox[{"B34", " ", "ar4"}]}]}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"F1", "[", 
+    RowBox[{"x1_", ",", "p2_", ",", "ai1_"}], "]"}], " ", "=", " ", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"A11", "*", "B11"}], ")"}], " ", 
+    RowBox[{"Exp", "[", 
+     RowBox[{
+      RowBox[{"-", "2"}], 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"A11", "*", 
+         RowBox[{"Abs", "[", "x1", "]"}]}], " ", "+", " ", 
+        RowBox[{"B11", "*", 
+         RowBox[{"Abs", "[", "p2", "]"}]}]}], ")"}]}], "]"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"F2", "[", 
+    RowBox[{"x1_", ",", "p2_", ",", "ai2_"}], "]"}], " ", "=", " ", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"A12", "*", "B12"}], ")"}], " ", 
+    RowBox[{"Exp", "[", 
+     RowBox[{
+      RowBox[{"-", "2"}], 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"A12", "*", 
+         RowBox[{"Abs", "[", "x1", "]"}]}], " ", "+", " ", 
+        RowBox[{"B12", "*", 
+         RowBox[{"Abs", "[", "p2", "]"}]}]}], ")"}]}], "]"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"F3", "[", 
+    RowBox[{"x1_", ",", "p2_", ",", "ai3_"}], "]"}], " ", "=", " ", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"A13", "*", "B13"}], ")"}], " ", 
+    RowBox[{"Exp", "[", 
+     RowBox[{
+      RowBox[{"-", "2"}], 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"A13", "*", 
+         RowBox[{"Abs", "[", "x1", "]"}]}], " ", "+", " ", 
+        RowBox[{"B13", "*", 
+         RowBox[{"Abs", "[", "p2", "]"}]}]}], ")"}]}], "]"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"F4", "[", 
+     RowBox[{"x1_", ",", "p2_", ",", "ai4_"}], "]"}], " ", "=", " ", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"A14", "*", "B14"}], ")"}], " ", 
+     RowBox[{"Exp", "[", 
+      RowBox[{
+       RowBox[{"-", "2"}], 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"A14", "*", 
+          RowBox[{"Abs", "[", "x1", "]"}]}], " ", "+", " ", 
+         RowBox[{"B14", "*", 
+          RowBox[{"Abs", "[", "p2", "]"}]}]}], ")"}]}], "]"}]}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"P11", " ", "=", " ", 
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"F1", "[", 
+       RowBox[{"0", ",", "0", ",", "ai"}], "]"}], "/", 
+      RowBox[{"10", "^", "6"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"ai", ",", "0", ",", "20"}], "}"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", "Red"}], ",", 
+     RowBox[{"Epilog", "\[Rule]", " ", 
+      RowBox[{"{", 
+       RowBox[{"Text", "[", 
+        RowBox[{
+         RowBox[{"Style", "[", 
+          RowBox[{
+          "\"\<\!\(\*SubscriptBox[\(H\), \(2\)]\) (GS)\>\"", ",", "Black", 
+           ",", 
+           RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", 
+           RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", 
+           RowBox[{"FontSize", " ", "->", " ", "18"}]}], "]"}], ",", 
+         RowBox[{"Scaled", "[", 
+          RowBox[{"{", 
+           RowBox[{"0.1", ",", "0.95"}], "}"}], "]"}]}], "]"}], "}"}]}], ",", 
+     
+     RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"P12", " ", "=", " ", 
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"F2", "[", 
+       RowBox[{"0", ",", "0", ",", "ai"}], "]"}], "/", 
+      RowBox[{"10", "^", "6"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"ai", ",", "0", ",", "20"}], "}"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", 
+      RowBox[{"Darker", "[", "Green", "]"}]}], ",", 
+     RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"P13", " ", "=", " ", 
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"F3", "[", 
+       RowBox[{"0", ",", "0", ",", "ai"}], "]"}], "/", 
+      RowBox[{"10", "^", "6"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"ai", ",", "0", ",", "20"}], "}"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", "Purple"}], ",", 
+     RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P14", " ", "=", " ", 
+    RowBox[{"Plot", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"F4", "[", 
+        RowBox[{"0", ",", "0", ",", "ai"}], "]"}], "/", 
+       RowBox[{"10", "^", "6"}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"ai", ",", "0", ",", "20"}], "}"}], ",", 
+      RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+      RowBox[{"PlotStyle", "\[Rule]", "Orange"}], ",", 
+      RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{"P1", " ", "=", " ", 
+  RowBox[{"Legended", "[", 
+   RowBox[{
+    RowBox[{"Show", "[", 
+     RowBox[{
+      RowBox[{"{", " ", 
+       RowBox[{"P11", ",", " ", "P12", ",", " ", "P13", ",", "  ", "P14"}], 
+       "}"}], ",", 
+      RowBox[{"PlotRange", "\[Rule]", " ", "Automatic"}], ",", 
+      RowBox[{"Axes", "\[Rule]", " ", "False"}], ",", 
+      RowBox[{"Frame", "\[Rule]", "True"}], ",", "\n", 
+      RowBox[{"FrameLabel", " ", "->", " ", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Style", "[", 
+          RowBox[{
+          "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\) (\!\(\*SuperscriptBox[\(\
+\[Angstrom]\), \(-1\)]\))\>\"", ",", " ", "Italic", ",", " ", "20", ",", " ", 
+           
+           RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}], 
+         ",", 
+         RowBox[{"Style", "[", 
+          RowBox[{
+          "\"\<|\[Psi](0,0)\!\(\*SuperscriptBox[\(|\), \(2\)]\) \[Times] \!\(\
+\*SuperscriptBox[\(10\), \(6\)]\)\>\"", ",", " ", "Italic", ",", " ", "20", 
+           ",", " ", 
+           RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}]}],
+         "}"}]}], ",", "\n", 
+      RowBox[{"FrameStyle", " ", "->", " ", 
+       RowBox[{"Directive", "[", 
+        RowBox[{"Black", ",", " ", 
+         RowBox[{"Thickness", "[", "0.002", "]"}]}], "]"}]}], ",", "\n", " ", 
+      
+      RowBox[{"FrameTicksStyle", " ", "->", " ", 
+       RowBox[{"Directive", "[", 
+        RowBox[{"Black", ",", " ", "18"}], "]"}]}], ",", "\n", " ", 
+      RowBox[{"BaseStyle", " ", "->", " ", 
+       RowBox[{"{", "\n", "   ", 
+        RowBox[{
+         RowBox[{"FontSize", " ", "->", " ", "18"}], ",", " ", "\n", "   ", 
+         RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+         "\n", "   ", 
+         RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}]}], "\n", " ",
+         "}"}]}]}], "]"}], ",", "\n", 
+    RowBox[{"Placed", "[", 
+     RowBox[{
+      RowBox[{"LineLegend", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"Red", ",", 
+          RowBox[{"Darker", "[", "Green", "]"}], ",", "Purple", ",", " ", 
+          "Orange"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+         "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) = \!\(\*SubscriptBox[\(m\), \
+\(r\)]\)\>\"", ",", 
+          
+          "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) = \
+2\!\(\*SubscriptBox[\(m\), \(r\)]\)\>\"", ",", 
+          "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) = \
+4\!\(\*SubscriptBox[\(m\), \(r\)]\)\>\"", ",", 
+          "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) = \
+6\!\(\*SubscriptBox[\(m\), \(r\)]\)\>\""}], "}"}], ",", 
+        RowBox[{"LabelStyle", "\[Rule]", 
+         RowBox[{"Directive", "[", 
+          RowBox[{"Black", ",", 
+           RowBox[{"FontSize", "\[Rule]", "14"}], ",", 
+           RowBox[{"FontFamily", "\[Rule]", "\"\<Times\>\""}], ",", 
+           RowBox[{"FontSlant", "\[Rule]", "\"\<Italic\>\""}]}], "]"}]}]}], 
+       "]"}], ",", 
+      RowBox[{"Scaled", "[", 
+       RowBox[{"{", 
+        RowBox[{"0.9", ",", "0.82"}], "}"}], "]"}]}], "]"}]}], 
+   "]"}]}], "\n"}], "Code",
+ CellChangeTimes->{{3.9713120406225853`*^9, 3.971312162222477*^9}, {
+  3.973858617536726*^9, 3.973858629324535*^9}, {3.973861734452095*^9, 
+  3.973861796251333*^9}, {3.973861887906412*^9, 
+  3.9738618893640327`*^9}},ExpressionUUID->"38de0296-0dbe-4687-9a0f-\
+9c10494d5c92"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar", " ", "=", " ", "1.868"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"h", " ", "=", " ", "1"}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"m", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"mr", "^", "2"}], " ", "+", " ", 
+        RowBox[{"mi", "^", "2"}]}], ")"}], "^", 
+      RowBox[{"(", 
+       RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"B3", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"2", " ", 
+          RowBox[{"m", "^", "2"}], " ", "Vor"}], ")"}], "/", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"h", "^", "2"}], 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"mr", 
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"ar", "^", "2"}], "-", 
+               RowBox[{"ai", "^", "2"}]}], ")"}]}], "+", 
+            RowBox[{"2", " ", "mi", " ", "ar", " ", "ai"}]}], ")"}]}], 
+         ")"}]}], ")"}], "^", 
+      RowBox[{"(", 
+       RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"A1", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "ar"}], "/", "2"}], " ", "+", " ", 
+     RowBox[{"B3", " ", "ai"}]}]}], ";", " ", 
+   RowBox[{"B1", " ", "=", " ", 
+    RowBox[{
+     RowBox[{"ai", "/", "2"}], " ", "+", " ", 
+     RowBox[{"B3", " ", "ar"}]}]}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Er", "[", 
+    RowBox[{"mi_", ",", " ", "ai_"}], "]"}], " ", "=", 
+   RowBox[{"Simplify", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"h", "^", "2"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"2", "*", 
+         RowBox[{"m", "^", "2"}]}], ")"}]}], ")"}], 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"B1", "^", "2"}], "-", 
+          RowBox[{"A1", "^", "2"}]}], ")"}]}], "+", 
+       RowBox[{"mi", 
+        RowBox[{"(", 
+         RowBox[{"2", "*", "A1", "*", "B1"}], ")"}]}]}], ")"}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Ei", "[", 
+    RowBox[{"mi_", ",", " ", "ai_"}], "]"}], " ", "=", " ", 
+   RowBox[{"Simplify", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"h", "^", "2"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"2", "*", 
+         RowBox[{"m", "^", "2"}]}], ")"}]}], ")"}], 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr", 
+        RowBox[{"(", 
+         RowBox[{"2", "*", "A1", "*", "B1"}], ")"}]}], "+", 
+       RowBox[{"mi", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"A1", "^", "2"}], " ", "-", 
+          RowBox[{"B1", "^", "2"}]}], ")"}]}]}], ")"}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"f", "[", 
+     RowBox[{"mi_", ",", "ai_"}], "]"}], " ", "=", " ", 
+    RowBox[{"(", 
+     RowBox[{"A1", "*", "B1"}], ")"}]}], ";"}], "\n", "\n", 
+  RowBox[{"(*", 
+   RowBox[{"P0", " ", "=", " ", 
+    RowBox[{"RegionPlot", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"Element", "[", 
+          RowBox[{
+           RowBox[{"f", "[", 
+            RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}],
+          " ", "&&", " ", 
+         RowBox[{
+          RowBox[{"f", "[", 
+           RowBox[{"mi", ",", " ", "ai"}], "]"}], " ", ">=", " ", "0"}]}], 
+        ",", " ", 
+        RowBox[{
+         RowBox[{"Element", "[", 
+          RowBox[{
+           RowBox[{"f", "[", 
+            RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}],
+          " ", "&&", " ", 
+         RowBox[{
+          RowBox[{"f", "[", 
+           RowBox[{"mi", ",", " ", "ai"}], "]"}], " ", "<", " ", "0"}]}], ",", 
+        RowBox[{"Not", "[", 
+         RowBox[{"Element", "[", 
+          RowBox[{
+           RowBox[{"f", "[", 
+            RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}],
+          "]"}]}], "}"}], ",", "\n", 
+      RowBox[{"{", 
+       RowBox[{"mi", ",", " ", 
+        RowBox[{"-", "10"}], ",", " ", "10"}], "}"}], ",", " ", 
+      RowBox[{"{", 
+       RowBox[{"ai", ",", " ", 
+        RowBox[{"-", "10"}], ",", " ", "10"}], "}"}], ",", " ", 
+      RowBox[{"PlotStyle", " ", "->", " ", 
+       RowBox[{"{", 
+        RowBox[{"Blue", ",", "Gray", ",", "Black"}], "}"}]}], ",", 
+      RowBox[{"PlotPoints", "\[Rule]", "200"}], ",", " ", 
+      RowBox[{"PlotRange", "\[Rule]", "All"}], ",", " ", "\n", 
+      RowBox[{"Axes", "\[Rule]", "True"}], ",", " ", 
+      RowBox[{"AxesStyle", "\[Rule]", 
+       RowBox[{"Directive", "[", 
+        RowBox[{"White", ",", " ", "Dashed", ",", " ", "Thick"}], "]"}]}], 
+      ",", " ", 
+      RowBox[{"Mesh", " ", "->", " ", "False"}], ",", " ", 
+      RowBox[{"BoundaryStyle", "\[Rule]", "None"}], ",", "\n", 
+      RowBox[{"Frame", " ", "->", " ", "True"}], ",", " ", 
+      RowBox[{"FrameLabel", "\[Rule]", " ", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Style", "[", 
+          RowBox[{
+          "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) (\[Micro])\>\"", ",", " ", 
+           "Italic", ",", " ", "20", ",", " ", 
+           RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}], 
+         ",", 
+         RowBox[{"Style", "[", 
+          RowBox[{
+          "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\) (\!\(\*SuperscriptBox[\(\
+\[Angstrom]\), \(-1\)]\))\>\"", ",", " ", "Italic", ",", " ", "20", ",", " ", 
+           
+           RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}]}],
+         "}"}]}], ",", 
+      RowBox[{"FrameStyle", "\[Rule]", 
+       RowBox[{"Directive", "[", "Black", "]"}]}], ",", "\n", 
+      RowBox[{"FrameTicksStyle", " ", "->", " ", 
+       RowBox[{"Directive", "[", 
+        RowBox[{"Black", ",", " ", "18"}], "]"}]}], ",", "\n", 
+      RowBox[{"BaseStyle", " ", "->", " ", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"FontSize", " ", "->", " ", "18"}], ",", " ", 
+         RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+         RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}]}], "}"}]}], 
+      ",", " ", "\n", 
+      RowBox[{"Epilog", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Text", "[", 
+          RowBox[{
+           RowBox[{"Style", "[", 
+            RowBox[{
+            "\"\<Subscript[H, 2] (GS)\>\"", ",", "White", ",", "Bold", ",", 
+             RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", 
+             RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", 
+             RowBox[{"FontSize", " ", "->", " ", "18"}]}], "]"}], ",", 
+           RowBox[{"Scaled", "[", 
+            RowBox[{"{", 
+             RowBox[{"0.25", ",", "0.95"}], "}"}], "]"}]}], "]"}], ",", "\n", 
+         
+         RowBox[{"Text", "[", 
+          RowBox[{
+           RowBox[{"Style", "[", 
+            RowBox[{
+            "\"\<|\[Psi]\!\(\*SuperscriptBox[\(|\), \(2\)]\) Vs \
+\!\(\*SubscriptBox[\(m\), \(i\)]\) Vs \!\(\*SubscriptBox[\(a\), \(i\)]\)\>\"",
+              ",", "White", ",", "Bold", ",", 
+             RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", 
+             RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", 
+             RowBox[{"FontSize", " ", "->", " ", "18"}]}], "]"}], ",", 
+           RowBox[{"Scaled", "[", 
+            RowBox[{"{", 
+             RowBox[{"0.85", ",", "0.95"}], "}"}], "]"}]}], "]"}]}], "}"}]}], 
+      ",", "\n", 
+      RowBox[{"ImageSize", "\[Rule]", "600"}]}], "]"}]}], "*)"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"P1", " ", "=", " ", 
+   RowBox[{"RegionPlot", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"Element", "[", 
+         RowBox[{
+          RowBox[{"Er", "[", 
+           RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}], 
+        " ", "&&", " ", 
+        RowBox[{
+         RowBox[{"Er", "[", 
+          RowBox[{"mi", ",", " ", "ai"}], "]"}], " ", ">=", " ", "0"}]}], ",",
+        " ", 
+       RowBox[{
+        RowBox[{"Element", "[", 
+         RowBox[{
+          RowBox[{"f", "[", 
+           RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}], 
+        " ", "&&", " ", 
+        RowBox[{
+         RowBox[{"f", "[", 
+          RowBox[{"mi", ",", " ", "ai"}], "]"}], " ", "<", " ", "0"}]}], ",", 
+       " ", 
+       RowBox[{"Not", "[", 
+        RowBox[{"Element", "[", 
+         RowBox[{
+          RowBox[{"f", "[", 
+           RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}], 
+        "]"}], ",", " ", 
+       RowBox[{
+        RowBox[{"Element", "[", 
+         RowBox[{
+          RowBox[{"Er", "[", 
+           RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}], 
+        " ", "&&", " ", 
+        RowBox[{
+         RowBox[{"Er", "[", 
+          RowBox[{"mi", ",", " ", "ai"}], "]"}], " ", "<", " ", "0"}]}], ",", 
+       " ", 
+       RowBox[{"Not", "[", 
+        RowBox[{"Element", "[", 
+         RowBox[{
+          RowBox[{"Er", "[", 
+           RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}], 
+        "]"}]}], "}"}], ",", "\n", 
+     RowBox[{"{", 
+      RowBox[{"mi", ",", " ", 
+       RowBox[{"-", "10"}], ",", " ", "10"}], "}"}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"ai", ",", " ", 
+       RowBox[{"-", "10"}], ",", " ", "10"}], "}"}], ",", " ", 
+     RowBox[{"PlotStyle", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{"Red", ",", "Black", ",", "Black", ",", "Gray", ",", "Black"}],
+        "}"}]}], ",", 
+     RowBox[{"PlotPoints", "\[Rule]", "200"}], ",", " ", 
+     RowBox[{"PlotRange", "\[Rule]", "All"}], ",", " ", "\n", 
+     RowBox[{"Axes", "\[Rule]", "True"}], ",", " ", 
+     RowBox[{"AxesStyle", "\[Rule]", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"White", ",", " ", "Dashed", ",", " ", "Thick"}], "]"}]}], ",",
+      " ", 
+     RowBox[{"Mesh", " ", "->", " ", "False"}], ",", " ", 
+     RowBox[{"BoundaryStyle", "\[Rule]", "None"}], ",", "\n", 
+     RowBox[{"Frame", " ", "->", " ", "True"}], ",", " ", 
+     RowBox[{"FrameLabel", "\[Rule]", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) (\[Micro])\>\"", ",", " ", 
+          "Italic", ",", " ", "20", ",", " ", 
+          RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}], 
+        ",", 
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\) (\!\(\*SuperscriptBox[\(\
+\[Angstrom]\), \(-1\)]\))\>\"", ",", " ", "Italic", ",", " ", "20", ",", " ", 
+          
+          RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}]}], 
+       "}"}]}], ",", 
+     RowBox[{"FrameStyle", "\[Rule]", 
+      RowBox[{"Directive", "[", "Black", "]"}]}], ",", "\n", 
+     RowBox[{"FrameTicksStyle", " ", "->", " ", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"Black", ",", " ", "18"}], "]"}]}], ",", "\n", 
+     RowBox[{"BaseStyle", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"FontSize", " ", "->", " ", "18"}], ",", " ", 
+        RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+        RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}]}], "}"}]}], 
+     ",", " ", "\n", 
+     RowBox[{"Epilog", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Text", "[", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{
+           "\"\<\!\(\*SubscriptBox[\(H\), \(2\)]\) (GS)\>\"", ",", "White", 
+            ",", "Bold", ",", 
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", 
+            RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", 
+            RowBox[{"FontSize", " ", "->", " ", "18"}]}], "]"}], ",", 
+          RowBox[{"Scaled", "[", 
+           RowBox[{"{", 
+            RowBox[{"0.15", ",", "0.95"}], "}"}], "]"}]}], "]"}], ",", "\n", 
+        RowBox[{"Text", "[", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{
+           "\"\<\!\(\*SubscriptBox[\(E\), \(r\)]\) Vs \
+\!\(\*SubscriptBox[\(m\), \(i\)]\) Vs \!\(\*SubscriptBox[\(a\), \(i\)]\)\>\"",
+             ",", "White", ",", "Bold", ",", 
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", 
+            RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", 
+            RowBox[{"FontSize", " ", "->", " ", "18"}]}], "]"}], ",", 
+          RowBox[{"Scaled", "[", 
+           RowBox[{"{", 
+            RowBox[{"0.85", ",", "0.95"}], "}"}], "]"}]}], "]"}]}], "}"}]}], 
+     ",", "\n", 
+     RowBox[{"ImageSize", "\[Rule]", "600"}]}], "]"}]}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"P11", " ", "=", " ", 
+   RowBox[{"RegionPlot", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"Element", "[", 
+         RowBox[{
+          RowBox[{"Er", "[", 
+           RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}], 
+        " ", "&&", " ", 
+        RowBox[{
+         RowBox[{"Er", "[", 
+          RowBox[{"mi", ",", " ", "ai"}], "]"}], " ", ">=", " ", "0"}]}], ",",
+        " ", 
+       RowBox[{
+        RowBox[{"Element", "[", 
+         RowBox[{
+          RowBox[{"f", "[", 
+           RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}], 
+        " ", "&&", " ", 
+        RowBox[{
+         RowBox[{"f", "[", 
+          RowBox[{"mi", ",", " ", "ai"}], "]"}], " ", "<", " ", "0"}]}], ",", 
+       
+       RowBox[{"Not", "[", 
+        RowBox[{"Element", "[", 
+         RowBox[{
+          RowBox[{"f", "[", 
+           RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}], 
+        "]"}], ",", " ", 
+       RowBox[{
+        RowBox[{"Element", "[", 
+         RowBox[{
+          RowBox[{"Er", "[", 
+           RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}], 
+        " ", "&&", " ", 
+        RowBox[{
+         RowBox[{"Er", "[", 
+          RowBox[{"mi", ",", " ", "ai"}], "]"}], " ", "<", " ", "0"}]}], ",", 
+       " ", 
+       RowBox[{"Not", "[", 
+        RowBox[{"Element", "[", 
+         RowBox[{
+          RowBox[{"Er", "[", 
+           RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}], 
+        "]"}]}], "}"}], ",", "\n", 
+     RowBox[{"{", 
+      RowBox[{"mi", ",", " ", 
+       RowBox[{"-", "1000"}], ",", " ", "1000"}], "}"}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"ai", ",", " ", 
+       RowBox[{"-", "1000"}], ",", " ", "1000"}], "}"}], ",", " ", 
+     RowBox[{"PlotStyle", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{"Red", ",", "Black", ",", "Black", ",", "Gray", ",", "Black"}],
+        "}"}]}], ",", 
+     RowBox[{"PlotPoints", "\[Rule]", "200"}], ",", " ", 
+     RowBox[{"PlotRange", "\[Rule]", "All"}], ",", " ", "\n", 
+     RowBox[{"Axes", "\[Rule]", "True"}], ",", " ", 
+     RowBox[{"AxesStyle", "\[Rule]", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"White", ",", " ", "Dashed", ",", " ", "Thick"}], "]"}]}], ",",
+      " ", 
+     RowBox[{"Mesh", " ", "->", " ", "False"}], ",", " ", 
+     RowBox[{"BoundaryStyle", "\[Rule]", "None"}], ",", "\n", 
+     RowBox[{"Frame", " ", "->", " ", "True"}], ",", " ", 
+     RowBox[{"FrameLabel", "\[Rule]", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) (\[Micro])\>\"", ",", " ", 
+          "Italic", ",", " ", "20", ",", " ", 
+          RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}], 
+        ",", 
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\) (\!\(\*SuperscriptBox[\(\
+\[Angstrom]\), \(-1\)]\))\>\"", ",", " ", "Italic", ",", " ", "20", ",", " ", 
+          
+          RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}]}], 
+       "}"}]}], ",", 
+     RowBox[{"FrameStyle", "\[Rule]", 
+      RowBox[{"Directive", "[", "Black", "]"}]}], ",", "\n", 
+     RowBox[{"FrameTicksStyle", " ", "->", " ", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"Black", ",", " ", "18"}], "]"}]}], ",", "\n", 
+     RowBox[{"BaseStyle", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"FontSize", " ", "->", " ", "18"}], ",", " ", 
+        RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+        RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}]}], "}"}]}], 
+     ",", " ", "\n", 
+     RowBox[{"Epilog", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Text", "[", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{
+           "\"\<\!\(\*SubscriptBox[\(H\), \(2\)]\) (GS)\>\"", ",", "White", 
+            ",", "Bold", ",", 
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", 
+            RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", 
+            RowBox[{"FontSize", " ", "->", " ", "18"}]}], "]"}], ",", 
+          RowBox[{"Scaled", "[", 
+           RowBox[{"{", 
+            RowBox[{"0.15", ",", "0.95"}], "}"}], "]"}]}], "]"}], ",", "\n", 
+        RowBox[{"Text", "[", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{
+           "\"\<\!\(\*SubscriptBox[\(E\), \(r\)]\) Vs \
+\!\(\*SubscriptBox[\(m\), \(i\)]\) Vs \!\(\*SubscriptBox[\(a\), \(i\)]\)\>\"",
+             ",", "White", ",", "Bold", ",", 
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", 
+            RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", 
+            RowBox[{"FontSize", " ", "->", " ", "18"}]}], "]"}], ",", 
+          RowBox[{"Scaled", "[", 
+           RowBox[{"{", 
+            RowBox[{"0.85", ",", "0.95"}], "}"}], "]"}]}], "]"}]}], "}"}]}], 
+     ",", "\n", 
+     RowBox[{"ImageSize", "\[Rule]", "600"}]}], "]"}]}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"P2", " ", "=", " ", 
+   RowBox[{"RegionPlot", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"Element", "[", 
+         RowBox[{
+          RowBox[{"Ei", "[", 
+           RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}], 
+        " ", "&&", " ", 
+        RowBox[{
+         RowBox[{"Ei", "[", 
+          RowBox[{"mi", ",", " ", "ai"}], "]"}], " ", ">=", " ", "0"}]}], ",",
+        " ", 
+       RowBox[{
+        RowBox[{"Element", "[", 
+         RowBox[{
+          RowBox[{"Ei", "[", 
+           RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}], 
+        " ", "&&", " ", 
+        RowBox[{
+         RowBox[{"Ei", "[", 
+          RowBox[{"mi", ",", " ", "ai"}], "]"}], " ", "<", " ", "0"}]}], ",", 
+       " ", 
+       RowBox[{"Not", "[", 
+        RowBox[{"Element", "[", 
+         RowBox[{
+          RowBox[{"Ei", "[", 
+           RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}], 
+        "]"}], ",", 
+       RowBox[{
+        RowBox[{"Element", "[", 
+         RowBox[{
+          RowBox[{"f", "[", 
+           RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}], 
+        " ", "&&", " ", 
+        RowBox[{
+         RowBox[{"f", "[", 
+          RowBox[{"mi", ",", " ", "ai"}], "]"}], " ", "<", " ", "0"}]}], ",", 
+       " ", 
+       RowBox[{"Not", "[", 
+        RowBox[{"Element", "[", 
+         RowBox[{
+          RowBox[{"f", "[", 
+           RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}], 
+        "]"}]}], "}"}], ",", "\n", 
+     RowBox[{"{", 
+      RowBox[{"mi", ",", " ", 
+       RowBox[{"-", "10"}], ",", " ", "10"}], "}"}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"ai", ",", " ", 
+       RowBox[{"-", "10"}], ",", " ", "10"}], "}"}], ",", " ", 
+     RowBox[{"PlotStyle", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{
+       "Orange", ",", "Gray", ",", "Black", ",", "Black", ",", "Black"}], 
+       "}"}]}], ",", 
+     RowBox[{"PlotPoints", "\[Rule]", "200"}], ",", " ", 
+     RowBox[{"PlotRange", "\[Rule]", "All"}], ",", " ", "\n", 
+     RowBox[{"Axes", "\[Rule]", "True"}], ",", " ", 
+     RowBox[{"AxesStyle", "\[Rule]", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"White", ",", " ", "Dashed", ",", " ", "Thick"}], "]"}]}], ",",
+      " ", 
+     RowBox[{"Mesh", " ", "->", " ", "False"}], ",", " ", 
+     RowBox[{"BoundaryStyle", "\[Rule]", "None"}], ",", "\n", 
+     RowBox[{"Frame", " ", "->", " ", "True"}], ",", " ", 
+     RowBox[{"FrameLabel", "\[Rule]", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) (\[Micro])\>\"", ",", " ", 
+          "Italic", ",", " ", "20", ",", " ", 
+          RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}], 
+        ",", 
+        RowBox[{"Style", "[", 
+         RowBox[{
+         "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\) (\!\(\*SuperscriptBox[\(\
+\[Angstrom]\), \(-1\)]\))\>\"", ",", " ", "Italic", ",", " ", "20", ",", " ", 
+          
+          RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}]}], 
+       "}"}]}], ",", 
+     RowBox[{"FrameStyle", "\[Rule]", 
+      RowBox[{"Directive", "[", "Black", "]"}]}], ",", "\n", 
+     RowBox[{"FrameTicksStyle", " ", "->", " ", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"Black", ",", " ", "18"}], "]"}]}], ",", "\n", 
+     RowBox[{"BaseStyle", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"FontSize", " ", "->", " ", "18"}], ",", " ", 
+        RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+        RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}]}], "}"}]}], 
+     ",", " ", "\n", 
+     RowBox[{"Epilog", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Text", "[", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{
+           "\"\<\!\(\*SubscriptBox[\(H\), \(2\)]\) (GS)\>\"", ",", "White", 
+            ",", "Bold", ",", 
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", 
+            RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", 
+            RowBox[{"FontSize", " ", "->", " ", "18"}]}], "]"}], ",", 
+          RowBox[{"Scaled", "[", 
+           RowBox[{"{", 
+            RowBox[{"0.15", ",", "0.95"}], "}"}], "]"}]}], "]"}], ",", "\n", 
+        RowBox[{"Text", "[", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{
+           "\"\<\!\(\*SubscriptBox[\(E\), \(\(i\)\(\\\ \)\)]\)Vs \
+\!\(\*SubscriptBox[\(m\), \(i\)]\) Vs \!\(\*SubscriptBox[\(a\), \(i\)]\)\>\"",
+             ",", "White", ",", "Bold", ",", 
+            RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", 
+            RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", 
+            RowBox[{"FontSize", " ", "->", " ", "18"}]}], "]"}], ",", 
+          RowBox[{"Scaled", "[", 
+           RowBox[{"{", 
+            RowBox[{"0.85", ",", "0.95"}], "}"}], "]"}]}], "]"}]}], "}"}]}], 
+     ",", "\n", 
+     RowBox[{"ImageSize", "\[Rule]", "600"}]}], "]"}]}], "\n"}], "\n", 
+ RowBox[{"P21", " ", "=", " ", 
+  RowBox[{"RegionPlot", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Element", "[", 
+        RowBox[{
+         RowBox[{"Ei", "[", 
+          RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}], 
+       " ", "&&", " ", 
+       RowBox[{
+        RowBox[{"Ei", "[", 
+         RowBox[{"mi", ",", " ", "ai"}], "]"}], " ", ">=", " ", "0"}]}], ",", 
+      " ", 
+      RowBox[{
+       RowBox[{"Element", "[", 
+        RowBox[{
+         RowBox[{"Ei", "[", 
+          RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}], 
+       " ", "&&", " ", 
+       RowBox[{
+        RowBox[{"Ei", "[", 
+         RowBox[{"mi", ",", " ", "ai"}], "]"}], " ", "<", " ", "0"}]}], ",", 
+      " ", 
+      RowBox[{"Not", "[", 
+       RowBox[{"Element", "[", 
+        RowBox[{
+         RowBox[{"Ei", "[", 
+          RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}], 
+       "]"}], ",", 
+      RowBox[{
+       RowBox[{"Element", "[", 
+        RowBox[{
+         RowBox[{"f", "[", 
+          RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}], 
+       " ", "&&", " ", 
+       RowBox[{
+        RowBox[{"f", "[", 
+         RowBox[{"mi", ",", " ", "ai"}], "]"}], " ", "<", " ", "0"}]}], ",", 
+      " ", 
+      RowBox[{"Not", "[", 
+       RowBox[{"Element", "[", 
+        RowBox[{
+         RowBox[{"f", "[", 
+          RowBox[{"mi", ",", " ", "ai"}], "]"}], ",", " ", "Reals"}], "]"}], 
+       "]"}]}], "}"}], ",", "\n", 
+    RowBox[{"{", 
+     RowBox[{"mi", ",", " ", 
+      RowBox[{"-", "1000"}], ",", " ", "1000"}], "}"}], ",", " ", 
+    RowBox[{"{", 
+     RowBox[{"ai", ",", " ", 
+      RowBox[{"-", "1000"}], ",", " ", "1000"}], "}"}], ",", " ", 
+    RowBox[{"PlotStyle", " ", "->", " ", 
+     RowBox[{"{", 
+      RowBox[{
+      "Orange", ",", "Gray", ",", "Black", ",", "Black", ",", "Black"}], 
+      "}"}]}], ",", 
+    RowBox[{"PlotPoints", "\[Rule]", "200"}], ",", " ", 
+    RowBox[{"PlotRange", "\[Rule]", "All"}], ",", " ", "\n", 
+    RowBox[{"Axes", "\[Rule]", "True"}], ",", " ", 
+    RowBox[{"AxesStyle", "\[Rule]", 
+     RowBox[{"Directive", "[", 
+      RowBox[{"White", ",", " ", "Dashed", ",", " ", "Thick"}], "]"}]}], ",", 
+    " ", 
+    RowBox[{"Mesh", " ", "->", " ", "False"}], ",", " ", 
+    RowBox[{"BoundaryStyle", "\[Rule]", "None"}], ",", "\n", 
+    RowBox[{"Frame", " ", "->", " ", "True"}], ",", " ", 
+    RowBox[{"FrameLabel", "\[Rule]", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"Style", "[", 
+        RowBox[{
+        "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) (\[Micro])\>\"", ",", " ", 
+         "Italic", ",", " ", "20", ",", " ", 
+         RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}], 
+       ",", 
+       RowBox[{"Style", "[", 
+        RowBox[{
+        "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\) (\!\(\*SuperscriptBox[\(\
+\[Angstrom]\), \(-1\)]\))\>\"", ",", " ", "Italic", ",", " ", "20", ",", " ", 
+         
+         RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}]}], 
+      "}"}]}], ",", 
+    RowBox[{"FrameStyle", "\[Rule]", 
+     RowBox[{"Directive", "[", "Black", "]"}]}], ",", "\n", 
+    RowBox[{"FrameTicksStyle", " ", "->", " ", 
+     RowBox[{"Directive", "[", 
+      RowBox[{"Black", ",", " ", "18"}], "]"}]}], ",", "\n", 
+    RowBox[{"BaseStyle", " ", "->", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"FontSize", " ", "->", " ", "18"}], ",", " ", 
+       RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+       RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}]}], "}"}]}], 
+    ",", " ", "\n", 
+    RowBox[{"Epilog", "\[Rule]", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"Text", "[", 
+        RowBox[{
+         RowBox[{"Style", "[", 
+          RowBox[{
+          "\"\<\!\(\*SubscriptBox[\(H\), \(2\)]\) (GS)\>\"", ",", "White", 
+           ",", "Bold", ",", 
+           RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", 
+           RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", 
+           RowBox[{"FontSize", " ", "->", " ", "18"}]}], "]"}], ",", 
+         RowBox[{"Scaled", "[", 
+          RowBox[{"{", 
+           RowBox[{"0.15", ",", "0.95"}], "}"}], "]"}]}], "]"}], ",", "\n", 
+       RowBox[{"Text", "[", 
+        RowBox[{
+         RowBox[{"Style", "[", 
+          RowBox[{
+          "\"\<\!\(\*SubscriptBox[\(E\), \(\(i\)\(\\\ \)\)]\)Vs \
+\!\(\*SubscriptBox[\(m\), \(i\)]\) Vs \!\(\*SubscriptBox[\(a\), \(i\)]\)\>\"",
+            ",", "White", ",", "Bold", ",", 
+           RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", 
+           RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}], ",", 
+           RowBox[{"FontSize", " ", "->", " ", "18"}]}], "]"}], ",", 
+         RowBox[{"Scaled", "[", 
+          RowBox[{"{", 
+           RowBox[{"0.85", ",", "0.95"}], "}"}], "]"}]}], "]"}]}], "}"}]}], 
+    ",", "\n", 
+    RowBox[{"ImageSize", "\[Rule]", "600"}]}], "]"}]}]}], "Code",
+ CellChangeTimes->{
+  3.967533397076561*^9, {3.967533429536524*^9, 3.9675334311819983`*^9}, {
+   3.967533472942006*^9, 3.967533477453573*^9}, {3.967533512934157*^9, 
+   3.967533514283712*^9}, {3.967533553983697*^9, 3.967533600636778*^9}, {
+   3.967533755140112*^9, 3.967533823045989*^9}, 3.967534333926208*^9, {
+   3.96753442118904*^9, 3.967534430483273*^9}, {3.967534468401589*^9, 
+   3.967534487962303*^9}, {3.967534551310699*^9, 3.9675345605492563`*^9}, {
+   3.968750162739938*^9, 3.968750176764882*^9}, {3.9687511294161654`*^9, 
+   3.9687511455905437`*^9}, {3.971312907327982*^9, 3.9713129237878313`*^9}, {
+   3.973838054335659*^9, 3.973838142617532*^9}, 3.97383817275428*^9, {
+   3.973838633057417*^9, 3.973838641632865*^9}, {3.973863059551113*^9, 
+   3.9738630669772367`*^9}, {3.973863104113983*^9, 3.973863159178543*^9}, {
+   3.973863221680562*^9, 3.973863221935525*^9}, {3.9738633030440617`*^9, 
+   3.973863327153577*^9}, 
+   3.9752100611384497`*^9},ExpressionUUID->"183a5816-3313-4429-80f9-\
+408d30806371"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"h", " ", "=", " ", "1"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor1", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr1", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar1", " ", "=", " ", "1.868"}], ";", " ", 
+  RowBox[{"ai1", " ", "=", " ", "1.868"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor2", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr2", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar2", " ", "=", " ", "1.868"}], ";", " ", 
+  RowBox[{"ai2", " ", "=", " ", 
+   RowBox[{"2", "*", "1.868"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor3", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr3", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar3", " ", "=", " ", "1.868"}], ";", " ", 
+  RowBox[{"ai3", " ", "=", " ", 
+   RowBox[{"4", "*", "1.868"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor4", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr4", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar4", " ", "=", " ", "1.868"}], ";", " ", 
+  RowBox[{"ai4", " ", "=", " ", 
+   RowBox[{"6", "*", "1.868"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"m1", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr1", "^", "2"}], " ", "+", " ", 
+       RowBox[{"mi1", "^", "2"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"m2", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr2", "^", "2"}], " ", "+", " ", 
+       RowBox[{"mi2", "^", "2"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"m3", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr3", "^", "2"}], " ", "+", " ", 
+       RowBox[{"mi3", "^", "2"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"m4", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"mr4", "^", "2"}], " ", "+", " ", 
+        RowBox[{"mi4", "^", "2"}]}], ")"}], "^", 
+      RowBox[{"(", 
+       RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"B31", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"2", " ", 
+         RowBox[{"m1", "^", "2"}], " ", "Vor1"}], ")"}], "/", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"h", "^", "2"}], 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"mr1", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"ar1", "^", "2"}], "-", 
+              RowBox[{"ai1", "^", "2"}]}], ")"}]}], "+", 
+           RowBox[{"2", " ", "mi1", " ", "ar1", " ", "ai1"}]}], ")"}]}], 
+        ")"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"B32", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"2", " ", 
+         RowBox[{"m2", "^", "2"}], " ", "Vor2"}], ")"}], "/", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"h", "^", "2"}], 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"mr2", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"ar2", "^", "2"}], "-", 
+              RowBox[{"ai2", "^", "2"}]}], ")"}]}], "+", 
+           RowBox[{"2", " ", "mi2", " ", "ar2", " ", "ai2"}]}], ")"}]}], 
+        ")"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"B33", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"2", " ", 
+         RowBox[{"m3", "^", "2"}], " ", "Vor3"}], ")"}], "/", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"h", "^", "2"}], 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"mr3", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"ar3", "^", "2"}], "-", 
+              RowBox[{"ai3", "^", "2"}]}], ")"}]}], "+", 
+           RowBox[{"2", " ", "mi3", " ", "ar3", " ", "ai3"}]}], ")"}]}], 
+        ")"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"B34", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"2", " ", 
+          RowBox[{"m4", "^", "2"}], " ", "Vor4"}], ")"}], "/", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"h", "^", "2"}], 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"mr4", 
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"ar4", "^", "2"}], "-", 
+               RowBox[{"ai4", "^", "2"}]}], ")"}]}], "+", 
+            RowBox[{"2", " ", "mi4", " ", "ar4", " ", "ai4"}]}], ")"}]}], 
+         ")"}]}], ")"}], "^", 
+      RowBox[{"(", 
+       RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"A11", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "ar1"}], "/", "2"}], " ", "+", " ", 
+    RowBox[{"B31", " ", "ai1"}]}]}], ";", " ", 
+  RowBox[{"B11", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"ai1", "/", "2"}], " ", "+", " ", 
+    RowBox[{"B31", " ", "ar1"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"A12", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "ar2"}], "/", "2"}], " ", "+", " ", 
+    RowBox[{"B32", " ", "ai2"}]}]}], ";", " ", 
+  RowBox[{"B12", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"ai2", "/", "2"}], " ", "+", " ", 
+    RowBox[{"B32", " ", "ar2"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"A13", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "ar3"}], "/", "2"}], " ", "+", " ", 
+    RowBox[{"B33", " ", "ai3"}]}]}], ";", " ", 
+  RowBox[{"B13", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"ai3", "/", "2"}], " ", "+", " ", 
+    RowBox[{"B33", " ", "ar3"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"A14", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "ar4"}], "/", "2"}], " ", "+", " ", 
+     RowBox[{"B34", " ", "ai4"}]}]}], ";", " ", 
+   RowBox[{"B14", " ", "=", " ", 
+    RowBox[{
+     RowBox[{"ai4", "/", "2"}], " ", "+", " ", 
+     RowBox[{"B34", " ", "ar4"}]}]}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Er1", "[", "mi1_", "]"}], " ", "=", 
+   RowBox[{"Simplify", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"h", "^", "2"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"2", "*", 
+         RowBox[{"m1", "^", "2"}]}], ")"}]}], ")"}], 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr1", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"B11", "^", "2"}], "-", 
+          RowBox[{"A11", "^", "2"}]}], ")"}]}], "+", 
+       RowBox[{"mi1", 
+        RowBox[{"(", 
+         RowBox[{"2", "*", "A11", "*", "B11"}], ")"}]}]}], ")"}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"Ei1", "[", "mi1_", "]"}], " ", "=", " ", 
+    RowBox[{"Simplify", "[", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"h", "^", "2"}], "/", 
+        RowBox[{"(", 
+         RowBox[{"2", "*", 
+          RowBox[{"m1", "^", "2"}]}], ")"}]}], ")"}], 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"mr1", 
+         RowBox[{"(", 
+          RowBox[{"2", "*", "A11", "*", "B11"}], ")"}]}], "+", 
+        RowBox[{"mi1", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"A11", "^", "2"}], " ", "-", 
+           RowBox[{"B11", "^", "2"}]}], ")"}]}]}], ")"}]}], "]"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Er2", "[", "mi2_", "]"}], " ", "=", 
+   RowBox[{"Simplify", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"h", "^", "2"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"2", " ", 
+         RowBox[{"m2", "^", "2"}]}], ")"}]}], ")"}], 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr2", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"B12", "^", "2"}], "-", 
+          RowBox[{"A12", "^", "2"}]}], ")"}]}], "+", 
+       RowBox[{"mi2", 
+        RowBox[{"(", 
+         RowBox[{"2", " ", "A12", " ", "B12"}], ")"}]}]}], ")"}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"Ei2", "[", "mi2_", "]"}], " ", "=", " ", 
+    RowBox[{"Simplify", "[", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"h", "^", "2"}], "/", 
+        RowBox[{"(", 
+         RowBox[{"2", " ", 
+          RowBox[{"m2", "^", "2"}]}], ")"}]}], ")"}], 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"mr2", 
+         RowBox[{"(", 
+          RowBox[{"2", " ", "A12", " ", "B12"}], ")"}]}], "+", 
+        RowBox[{"mi2", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"A12", "^", "2"}], " ", "-", 
+           RowBox[{"B12", "^", "2"}]}], ")"}]}]}], ")"}]}], "]"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Er3", "[", "mi3_", "]"}], " ", "=", 
+   RowBox[{"Simplify", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"h", "^", "2"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"2", " ", 
+         RowBox[{"m3", "^", "2"}]}], ")"}]}], ")"}], 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr3", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"B13", "^", "2"}], "-", 
+          RowBox[{"A13", "^", "2"}]}], ")"}]}], "+", 
+       RowBox[{"mi3", 
+        RowBox[{"(", 
+         RowBox[{"2", " ", "A13", " ", "B13"}], ")"}]}]}], ")"}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"Ei3", "[", "mi3_", "]"}], " ", "=", " ", 
+    RowBox[{"Simplify", "[", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"h", "^", "2"}], "/", 
+        RowBox[{"(", 
+         RowBox[{"2", " ", 
+          RowBox[{"m3", "^", "2"}]}], ")"}]}], ")"}], 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"mr3", 
+         RowBox[{"(", 
+          RowBox[{"2", " ", "A13", " ", "B13"}], ")"}]}], "+", 
+        RowBox[{"mi3", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"A13", "^", "2"}], " ", "-", 
+           RowBox[{"B13", "^", "2"}]}], ")"}]}]}], ")"}]}], "]"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Er4", "[", "mi4_", "]"}], " ", "=", 
+   RowBox[{"Simplify", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"h", "^", "2"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"2", " ", 
+         RowBox[{"m4", "^", "2"}]}], ")"}]}], ")"}], 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr4", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"B14", "^", "2"}], "-", 
+          RowBox[{"A14", "^", "2"}]}], ")"}]}], "+", 
+       RowBox[{"mi4", 
+        RowBox[{"(", 
+         RowBox[{"2", " ", "A14", " ", "B14"}], ")"}]}]}], ")"}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"Ei4", "[", "mi4_", "]"}], " ", "=", " ", 
+    RowBox[{"Simplify", "[", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"h", "^", "2"}], "/", 
+        RowBox[{"(", 
+         RowBox[{"2", " ", 
+          RowBox[{"m4", "^", "2"}]}], ")"}]}], ")"}], 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"mr4", 
+         RowBox[{"(", 
+          RowBox[{"2", " ", "A14", " ", "B14"}], ")"}]}], "+", 
+        RowBox[{"mi4", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"A14", "^", "2"}], " ", "-", 
+           RowBox[{"B14", "^", "2"}]}], ")"}]}]}], ")"}]}], "]"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"P11", " ", "=", " ", 
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Ei1", "[", "mi", "]"}], "/", 
+      RowBox[{"10", "^", "4"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"mi", ",", 
+       RowBox[{"-", "100"}], ",", "100"}], "}"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", "Red"}], ",", 
+     RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"P12", " ", "=", " ", 
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Ei2", "[", "mi", "]"}], "/", 
+      RowBox[{"10", "^", "4"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"mi", ",", 
+       RowBox[{"-", "100"}], ",", "100"}], "}"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", 
+      RowBox[{"Darker", "[", "Green", "]"}]}], ",", 
+     RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"P13", " ", "=", " ", 
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Ei3", "[", "mi", "]"}], "/", 
+      RowBox[{"10", "^", "4"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"mi", ",", 
+       RowBox[{"-", "100"}], ",", "100"}], "}"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", "Purple"}], ",", 
+     RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P14", " ", "=", " ", 
+    RowBox[{"Plot", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Ei4", "[", "mi", "]"}], "/", 
+       RowBox[{"10", "^", "4"}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"mi", ",", 
+        RowBox[{"-", "100"}], ",", "100"}], "}"}], ",", 
+      RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+      RowBox[{"PlotStyle", "\[Rule]", "Orange"}], ",", 
+      RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"P21", " ", "=", " ", 
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Er1", "[", "mi", "]"}], "/", 
+      RowBox[{"10", "^", "4"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"mi", ",", 
+       RowBox[{"-", "100"}], ",", "100"}], "}"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", "Red"}], ",", 
+     RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"P22", " ", "=", " ", 
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Er2", "[", "mi", "]"}], "/", 
+      RowBox[{"10", "^", "4"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"mi", ",", 
+       RowBox[{"-", "100"}], ",", "100"}], "}"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", 
+      RowBox[{"Darker", "[", "Green", "]"}]}], ",", 
+     RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"P23", " ", "=", " ", 
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Er3", "[", "mi", "]"}], "/", 
+      RowBox[{"10", "^", "4"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"mi", ",", 
+       RowBox[{"-", "100"}], ",", "100"}], "}"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", "Purple"}], ",", 
+     RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P24", " ", "=", " ", 
+    RowBox[{"Plot", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Er4", "[", "mi", "]"}], "/", 
+       RowBox[{"10", "^", "4"}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"mi", ",", 
+        RowBox[{"-", "100"}], ",", "100"}], "}"}], ",", 
+      RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+      RowBox[{"PlotStyle", "\[Rule]", "Orange"}], ",", 
+      RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P1", " ", "=", " ", 
+    RowBox[{"Legended", "[", 
+     RowBox[{
+      RowBox[{"Show", "[", 
+       RowBox[{
+        RowBox[{"{", " ", 
+         RowBox[{"P11", ",", " ", "P12", ",", " ", "P13", ",", "  ", "P14"}], 
+         "}"}], ",", 
+        RowBox[{"PlotRange", "\[Rule]", " ", "Automatic"}], ",", 
+        RowBox[{"Axes", "\[Rule]", " ", "False"}], ",", 
+        RowBox[{"Frame", "\[Rule]", "True"}], ",", "\n", 
+        RowBox[{"FrameLabel", " ", "->", " ", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"Style", "[", 
+            RowBox[{
+            "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) (\[Mu])\>\"", ",", " ", 
+             "Italic", ",", " ", "20", ",", " ", 
+             RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}],
+            ",", 
+           RowBox[{"Style", "[", 
+            RowBox[{
+            "\"\<\!\(\*SubscriptBox[\(E\), \(i\)]\) \[Times] \
+\!\(\*SuperscriptBox[\(10\), \(4\)]\) (\!\(\*SuperscriptBox[\(cm\), \
+\(-1\)]\))\>\"", ",", " ", "Italic", ",", " ", "20", ",", " ", 
+             RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], 
+            "]"}]}], "}"}]}], ",", "\n", 
+        RowBox[{"FrameStyle", " ", "->", " ", 
+         RowBox[{"Directive", "[", 
+          RowBox[{"Black", ",", " ", 
+           RowBox[{"Thickness", "[", "0.002", "]"}]}], "]"}]}], ",", "\n", 
+        " ", 
+        RowBox[{"FrameTicksStyle", " ", "->", " ", 
+         RowBox[{"Directive", "[", 
+          RowBox[{"Black", ",", " ", "18"}], "]"}]}], ",", "\n", " ", 
+        RowBox[{"BaseStyle", " ", "->", " ", 
+         RowBox[{"{", "\n", "   ", 
+          RowBox[{
+           RowBox[{"FontSize", " ", "->", " ", "18"}], ",", " ", "\n", "   ", 
+           
+           RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+           "\n", "   ", 
+           RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}]}], "\n", 
+          " ", "}"}]}]}], "]"}], ",", "\n", 
+      RowBox[{"Placed", "[", 
+       RowBox[{
+        RowBox[{"LineLegend", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"Red", ",", 
+            RowBox[{"Darker", "[", "Green", "]"}], ",", "Purple", ",", " ", 
+            "Orange"}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{
+           "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\) = \
+\!\(\*SubscriptBox[\(a\), \(r\)]\)\>\"", ",", 
+            "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\) = 2\!\(\*SubscriptBox[\(a\
+\), \(r\)]\)\>\"", ",", 
+            "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\) = 4\!\(\*SubscriptBox[\(a\
+\), \(r\)]\)\>\"", ",", 
+            "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\) = 6\!\(\*SubscriptBox[\(a\
+\), \(r\)]\)\>\""}], "}"}], ",", 
+          RowBox[{"LabelStyle", "\[Rule]", 
+           RowBox[{"Directive", "[", 
+            RowBox[{"Black", ",", 
+             RowBox[{"FontSize", "\[Rule]", "12"}], ",", 
+             RowBox[{"FontFamily", "\[Rule]", "\"\<Times\>\""}], ",", 
+             RowBox[{"FontSlant", "\[Rule]", "\"\<Italic\>\""}]}], "]"}]}]}], 
+         "]"}], ",", 
+        RowBox[{"Scaled", "[", 
+         RowBox[{"{", 
+          RowBox[{"0.91", ",", "0.82"}], "}"}], "]"}]}], "]"}]}], "]"}]}], 
+   ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P10", " ", "=", " ", 
+    RowBox[{"Show", "[", 
+     RowBox[{
+      RowBox[{"{", " ", 
+       RowBox[{"P11", ",", " ", "P12", ",", " ", "P13", ",", "  ", "P14"}], 
+       "}"}], ",", 
+      RowBox[{"PlotRange", "\[Rule]", " ", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"0", ",", "3"}], "}"}], ",", "All"}], "}"}]}], ",", 
+      RowBox[{"PlotStyle", "\[Rule]", "Red"}], ",", 
+      RowBox[{"Frame", " ", "->", " ", "True"}], ",", " ", 
+      RowBox[{"FrameStyle", "\[Rule]", 
+       RowBox[{"Directive", "[", "Black", "]"}]}], ",", 
+      RowBox[{"FrameLabel", "\[Rule]", " ", "None"}], ",", " ", 
+      RowBox[{"TicksStyle", "\[Rule]", 
+       RowBox[{"Directive", "[", "Black", "]"}]}], ",", "\n", 
+      RowBox[{"Axes", " ", "->", " ", "False"}], ",", " ", 
+      RowBox[{"ImageSize", "\[Rule]", "200"}]}], "]"}]}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"Show", "[", "\n", "  ", 
+   RowBox[{"P1", ",", "\n", "  ", 
+    RowBox[{"Graphics", "[", "\n", "    ", 
+     RowBox[{"Inset", "[", 
+      RowBox[{"P10", ",", " ", 
+       RowBox[{"Scaled", "[", 
+        RowBox[{"{", 
+         RowBox[{"0.5", ",", " ", "0.78"}], "}"}], "]"}]}], "]"}], "  ", "\n",
+      "  ", "]"}]}], "\n", "]"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P2", " ", "=", " ", 
+    RowBox[{"Legended", "[", 
+     RowBox[{
+      RowBox[{"Show", "[", 
+       RowBox[{
+        RowBox[{"{", " ", 
+         RowBox[{"P21", ",", " ", "P22", ",", " ", "P23", ",", "  ", "P24"}], 
+         "}"}], ",", 
+        RowBox[{"PlotRange", "\[Rule]", " ", "Automatic"}], ",", 
+        RowBox[{"Axes", "\[Rule]", " ", "False"}], ",", 
+        RowBox[{"Frame", "\[Rule]", "True"}], ",", "\n", 
+        RowBox[{"FrameLabel", " ", "->", " ", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"Style", "[", 
+            RowBox[{
+            "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) (\[Mu])\>\"", ",", " ", 
+             "Italic", ",", " ", "20", ",", " ", 
+             RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}],
+            ",", 
+           RowBox[{"Style", "[", 
+            RowBox[{
+            "\"\<\!\(\*SubscriptBox[\(E\), \(r\)]\)\[Times] \
+\!\(\*SuperscriptBox[\(10\), \(4\)]\) (\!\(\*SuperscriptBox[\(cm\), \
+\(-1\)]\))\>\"", ",", " ", "Italic", ",", " ", "20", ",", " ", 
+             RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], 
+            "]"}]}], "}"}]}], ",", "\n", 
+        RowBox[{"FrameStyle", " ", "->", " ", 
+         RowBox[{"Directive", "[", 
+          RowBox[{"Black", ",", " ", 
+           RowBox[{"Thickness", "[", "0.002", "]"}]}], "]"}]}], ",", "\n", 
+        " ", 
+        RowBox[{"FrameTicksStyle", " ", "->", " ", 
+         RowBox[{"Directive", "[", 
+          RowBox[{"Black", ",", " ", "18"}], "]"}]}], ",", "\n", " ", 
+        RowBox[{"BaseStyle", " ", "->", " ", 
+         RowBox[{"{", "\n", "   ", 
+          RowBox[{
+           RowBox[{"FontSize", " ", "->", " ", "18"}], ",", " ", "\n", "   ", 
+           
+           RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+           "\n", "   ", 
+           RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}]}], "\n", 
+          " ", "}"}]}]}], "]"}], ",", "\n", 
+      RowBox[{"Placed", "[", 
+       RowBox[{
+        RowBox[{"LineLegend", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"Red", ",", 
+            RowBox[{"Darker", "[", "Green", "]"}], ",", "Purple", ",", " ", 
+            "Orange"}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{
+           "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\) = \
+\!\(\*SubscriptBox[\(a\), \(r\)]\)\>\"", ",", 
+            "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\) = 2\!\(\*SubscriptBox[\(a\
+\), \(r\)]\)\>\"", ",", 
+            "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\) = 4\!\(\*SubscriptBox[\(a\
+\), \(r\)]\)\>\"", ",", 
+            "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\) = 6\!\(\*SubscriptBox[\(a\
+\), \(r\)]\)\>\""}], "}"}], ",", 
+          RowBox[{"LabelStyle", "\[Rule]", 
+           RowBox[{"Directive", "[", 
+            RowBox[{"Black", ",", 
+             RowBox[{"FontSize", "\[Rule]", "12"}], ",", 
+             RowBox[{"FontFamily", "\[Rule]", "\"\<Times\>\""}], ",", 
+             RowBox[{"FontSlant", "\[Rule]", "\"\<Italic\>\""}]}], "]"}]}]}], 
+         "]"}], ",", 
+        RowBox[{"Scaled", "[", 
+         RowBox[{"{", 
+          RowBox[{"0.91", ",", "0.82"}], "}"}], "]"}]}], "]"}]}], "]"}]}], 
+   ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P20", " ", "=", " ", 
+    RowBox[{"Show", "[", 
+     RowBox[{
+      RowBox[{"{", " ", 
+       RowBox[{"P21", ",", " ", "P22", ",", " ", "P23", ",", "  ", "P24"}], 
+       "}"}], ",", 
+      RowBox[{"PlotRange", "\[Rule]", " ", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"0", ",", "3"}], "}"}], ",", "All"}], "}"}]}], ",", 
+      RowBox[{"PlotStyle", "\[Rule]", "Red"}], ",", 
+      RowBox[{"Frame", " ", "->", " ", "True"}], ",", " ", 
+      RowBox[{"FrameStyle", "\[Rule]", 
+       RowBox[{"Directive", "[", "Black", "]"}]}], ",", 
+      RowBox[{"FrameLabel", "\[Rule]", " ", "None"}], ",", " ", 
+      RowBox[{"TicksStyle", "\[Rule]", 
+       RowBox[{"Directive", "[", "Black", "]"}]}], ",", "\n", 
+      RowBox[{"Axes", " ", "->", " ", "False"}], ",", " ", 
+      RowBox[{"ImageSize", "\[Rule]", "200"}]}], "]"}]}], ";"}], "\n"}], "\n", 
+ RowBox[{"Show", "[", "\n", "  ", 
+  RowBox[{"P2", ",", "\n", "  ", 
+   RowBox[{"Graphics", "[", "\n", "    ", 
+    RowBox[{"Inset", "[", 
+     RowBox[{"P20", ",", " ", 
+      RowBox[{"Scaled", "[", 
+       RowBox[{"{", 
+        RowBox[{"0.5", ",", " ", "0.78"}], "}"}], "]"}]}], "]"}], "  ", "\n", 
+    "  ", "]"}]}], "\n", "]"}]}], "Code",
+ CellChangeTimes->{{3.967534715499563*^9, 3.967534969814764*^9}, {
+  3.967535012366782*^9, 3.967535294729046*^9}, {3.967535336930482*^9, 
+  3.967535502915551*^9}, {3.9675392250549507`*^9, 3.9675392314117804`*^9}, {
+  3.9754061197833147`*^9, 3.975406143515793*^9}},
+ CellLabel->"In[1]:=",ExpressionUUID->"370cb071-6a4d-4a93-8caa-2a45111287eb"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar", " ", "=", " ", "1.868"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"h", " ", "=", " ", "1"}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"m", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"mr", "^", "2"}], " ", "+", " ", 
+        RowBox[{"mi", "^", "2"}]}], ")"}], "^", 
+      RowBox[{"(", 
+       RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"B3", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"2", " ", 
+          RowBox[{"m", "^", "2"}], " ", "Vor"}], ")"}], "/", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"h", "^", "2"}], 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"mr", 
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"ar", "^", "2"}], "-", 
+               RowBox[{"ai", "^", "2"}]}], ")"}]}], "+", 
+            RowBox[{"2", " ", "mi", " ", "ar", " ", "ai"}]}], ")"}]}], 
+         ")"}]}], ")"}], "^", 
+      RowBox[{"(", 
+       RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"A1", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "ar"}], "/", "2"}], " ", "+", " ", 
+     RowBox[{"B3", " ", "ai"}]}]}], ";", " ", 
+   RowBox[{"B1", " ", "=", " ", 
+    RowBox[{
+     RowBox[{"ai", "/", "2"}], " ", "+", " ", 
+     RowBox[{"B3", " ", "ar"}]}]}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Er", "[", 
+    RowBox[{"mi_", ",", " ", "ai_"}], "]"}], " ", "=", 
+   RowBox[{"Simplify", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"h", "^", "2"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"2", "*", 
+         RowBox[{"m", "^", "2"}]}], ")"}]}], ")"}], "*", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"B1", "^", "2"}], "-", 
+          RowBox[{"A1", "^", "2"}]}], ")"}]}], "+", 
+       RowBox[{"mi", 
+        RowBox[{"(", 
+         RowBox[{"2", "*", "A1", "*", "B1"}], ")"}]}]}], ")"}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Ei", "[", 
+    RowBox[{"mi_", ",", " ", "ai_"}], "]"}], " ", "=", " ", 
+   RowBox[{"Simplify", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"h", "^", "2"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"2", "*", 
+         RowBox[{"m", "^", "2"}]}], ")"}]}], ")"}], 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr", 
+        RowBox[{"(", 
+         RowBox[{"2", "*", "A1", "*", "B1"}], ")"}]}], "+", 
+       RowBox[{"mi", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"A1", "^", "2"}], " ", "-", 
+          RowBox[{"B1", "^", "2"}]}], ")"}]}]}], ")"}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{"Er", "[", 
+  RowBox[{"0.1", ",", "1.868"}], "]"}], "\n", 
+ RowBox[{"Limit", "[", 
+  RowBox[{
+   RowBox[{"Er", "[", 
+    RowBox[{"mi", ",", "1.868"}], "]"}], ",", 
+   RowBox[{"mi", "\[Rule]", " ", "Infinity"}]}], "]"}], "\n", 
+ RowBox[{"(*", 
+  RowBox[{
+   RowBox[{"h", " ", "=", " ", "1"}], ";", "\n", 
+   RowBox[{"Vor1", " ", "=", " ", "38266"}], ";", " ", 
+   RowBox[{"mr1", " ", "=", " ", "0.5039"}], ";", " ", 
+   RowBox[{"ar1", " ", "=", " ", "1.868"}], ";", " ", 
+   RowBox[{"ai1", " ", "=", " ", "1.868"}], ";", "\n", 
+   RowBox[{"m1", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"mr1", "^", "2"}], " ", "+", " ", 
+        RowBox[{"mi1", "^", "2"}]}], ")"}], "^", 
+      RowBox[{"(", 
+       RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";", "\n", 
+   RowBox[{"B31", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"2", " ", 
+          RowBox[{"m1", "^", "2"}], " ", "Vor1"}], ")"}], "/", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"h", "^", "2"}], 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"mr1", 
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"ar1", "^", "2"}], "-", 
+               RowBox[{"ai1", "^", "2"}]}], ")"}]}], "+", 
+            RowBox[{"2", " ", "mi1", " ", "ar1", " ", "ai1"}]}], ")"}]}], 
+         ")"}]}], ")"}], "^", 
+      RowBox[{"(", 
+       RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";", "\n", 
+   RowBox[{"A11", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "ar1"}], "/", "2"}], " ", "+", " ", 
+     RowBox[{"B31", " ", "ai1"}]}]}], ";", " ", 
+   RowBox[{"B11", " ", "=", " ", 
+    RowBox[{
+     RowBox[{"ai1", "/", "2"}], " ", "+", " ", 
+     RowBox[{"B31", " ", "ar1"}]}]}], ";", "\n", 
+   RowBox[{
+    RowBox[{"Er1", "[", "mi1_", "]"}], " ", "=", 
+    RowBox[{"Simplify", "[", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"h", "^", "2"}], "/", 
+        RowBox[{"(", 
+         RowBox[{"2", "*", 
+          RowBox[{"m1", "^", "2"}]}], ")"}]}], ")"}], 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"mr1", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"B11", "^", "2"}], "-", 
+           RowBox[{"A11", "^", "2"}]}], ")"}]}], "+", 
+        RowBox[{"mi1", 
+         RowBox[{"(", 
+          RowBox[{"2", "*", "A11", "*", "B11"}], ")"}]}]}], ")"}]}], "]"}]}], 
+   ";", "\n", 
+   RowBox[{
+    RowBox[{"Ei1", "[", "mi1_", "]"}], " ", "=", " ", 
+    RowBox[{"Simplify", "[", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"h", "^", "2"}], "/", 
+        RowBox[{"(", 
+         RowBox[{"2", "*", 
+          RowBox[{"m1", "^", "2"}]}], ")"}]}], ")"}], 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"mr1", 
+         RowBox[{"(", 
+          RowBox[{"2", "*", "A11", "*", "B11"}], ")"}]}], "+", 
+        RowBox[{"mi1", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"A11", "^", "2"}], " ", "-", 
+           RowBox[{"B11", "^", "2"}]}], ")"}]}]}], ")"}]}], "]"}]}], ";", 
+   "\n", 
+   RowBox[{"Er1", "[", "0.5039", "]"}]}]}]}], "Code",
+ CellChangeTimes->{
+  3.975208972407111*^9, {3.975209099540884*^9, 3.975209196903481*^9}, {
+   3.975209284349387*^9, 3.975209303918974*^9}, {3.975209335723482*^9, 
+   3.97520945202487*^9}, {3.9752094828663883`*^9, 3.9752095617558937`*^9}, 
+   3.975209696011099*^9, {3.975209871339118*^9, 3.975209920116561*^9}, {
+   3.975214968636841*^9, 3.975215002657722*^9}},
+ EmphasizeSyntaxErrors->True,
+ CellLabel->
+  "In[324]:=",ExpressionUUID->"50074932-21a3-493c-91e9-da9d88bb9979"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"h", " ", "=", " ", "1"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor1", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr1", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar1", " ", "=", " ", "1.868"}], ";", " ", 
+  RowBox[{"mi1", " ", "=", " ", "0.5039"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor2", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr2", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar2", " ", "=", " ", "1.868"}], ";", " ", 
+  RowBox[{"mi2", " ", "=", " ", 
+   RowBox[{"2", "*", "0.5039"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor3", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr3", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar3", " ", "=", " ", "1.868"}], ";", " ", 
+  RowBox[{"mi3", " ", "=", " ", 
+   RowBox[{"4", "*", "0.5039"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Vor4", " ", "=", " ", "38266"}], ";", " ", 
+  RowBox[{"mr4", " ", "=", " ", "0.5039"}], ";", " ", 
+  RowBox[{"ar4", " ", "=", " ", "1.868"}], ";", " ", 
+  RowBox[{"mi4", " ", "=", " ", 
+   RowBox[{"6", "*", "0.5039"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"m1", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr1", "^", "2"}], " ", "+", " ", 
+       RowBox[{"mi1", "^", "2"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"m2", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr2", "^", "2"}], " ", "+", " ", 
+       RowBox[{"mi2", "^", "2"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"m3", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr3", "^", "2"}], " ", "+", " ", 
+       RowBox[{"mi3", "^", "2"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"m4", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr4", "^", "2"}], " ", "+", " ", 
+       RowBox[{"mi4", "^", "2"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"B31", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"2", " ", 
+         RowBox[{"m1", "^", "2"}], " ", "Vor1"}], ")"}], "/", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"h", "^", "2"}], 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"mr1", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"ar1", "^", "2"}], "-", 
+              RowBox[{"ai1", "^", "2"}]}], ")"}]}], "+", 
+           RowBox[{"2", " ", "mi1", " ", "ar1", " ", "ai1"}]}], ")"}]}], 
+        ")"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"B32", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"2", " ", 
+         RowBox[{"m2", "^", "2"}], " ", "Vor2"}], ")"}], "/", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"h", "^", "2"}], 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"mr2", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"ar2", "^", "2"}], "-", 
+              RowBox[{"ai2", "^", "2"}]}], ")"}]}], "+", 
+           RowBox[{"2", " ", "mi2", " ", "ar2", " ", "ai2"}]}], ")"}]}], 
+        ")"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"B33", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"2", " ", 
+         RowBox[{"m3", "^", "2"}], " ", "Vor3"}], ")"}], "/", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"h", "^", "2"}], 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"mr3", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"ar3", "^", "2"}], "-", 
+              RowBox[{"ai3", "^", "2"}]}], ")"}]}], "+", 
+           RowBox[{"2", " ", "mi3", " ", "ar3", " ", "ai3"}]}], ")"}]}], 
+        ")"}]}], ")"}], "^", 
+     RowBox[{"(", 
+      RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"B34", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"2", " ", 
+          RowBox[{"m4", "^", "2"}], " ", "Vor4"}], ")"}], "/", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"h", "^", "2"}], 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"mr4", 
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"ar4", "^", "2"}], "-", 
+               RowBox[{"ai4", "^", "2"}]}], ")"}]}], "+", 
+            RowBox[{"2", " ", "mi4", " ", "ar4", " ", "ai4"}]}], ")"}]}], 
+         ")"}]}], ")"}], "^", 
+      RowBox[{"(", 
+       RowBox[{"1", "/", "2"}], ")"}]}], "//", "Simplify"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"A11", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "ar1"}], "/", "2"}], " ", "+", " ", 
+    RowBox[{"B31", " ", "ai1"}]}]}], ";", " ", 
+  RowBox[{"B11", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"ai1", "/", "2"}], " ", "+", " ", 
+    RowBox[{"B31", " ", "ar1"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"A12", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "ar2"}], "/", "2"}], " ", "+", " ", 
+    RowBox[{"B32", " ", "ai2"}]}]}], ";", " ", 
+  RowBox[{"B12", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"ai2", "/", "2"}], " ", "+", " ", 
+    RowBox[{"B32", " ", "ar2"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"A13", " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "ar3"}], "/", "2"}], " ", "+", " ", 
+    RowBox[{"B33", " ", "ai3"}]}]}], ";", " ", 
+  RowBox[{"B13", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"ai3", "/", "2"}], " ", "+", " ", 
+    RowBox[{"B33", " ", "ar3"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"A14", " ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "ar4"}], "/", "2"}], " ", "+", " ", 
+     RowBox[{"B34", " ", "ai4"}]}]}], ";", " ", 
+   RowBox[{"B14", " ", "=", " ", 
+    RowBox[{
+     RowBox[{"ai4", "/", "2"}], " ", "+", " ", 
+     RowBox[{"B34", " ", "ar4"}]}]}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Er1", "[", "ai1_", "]"}], " ", "=", 
+   RowBox[{"Simplify", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"h", "^", "2"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"2", "*", 
+         RowBox[{"m1", "^", "2"}]}], ")"}]}], ")"}], 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr1", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"B11", "^", "2"}], "-", 
+          RowBox[{"A11", "^", "2"}]}], ")"}]}], "+", 
+       RowBox[{"mi1", 
+        RowBox[{"(", 
+         RowBox[{"2", "*", "A11", "*", "B11"}], ")"}]}]}], ")"}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"Ei1", "[", "ai1_", "]"}], " ", "=", " ", 
+    RowBox[{"Simplify", "[", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"h", "^", "2"}], "/", 
+        RowBox[{"(", 
+         RowBox[{"2", "*", 
+          RowBox[{"m1", "^", "2"}]}], ")"}]}], ")"}], 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"mr1", 
+         RowBox[{"(", 
+          RowBox[{"2", "*", "A11", "*", "B11"}], ")"}]}], "+", 
+        RowBox[{"mi1", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"A11", "^", "2"}], " ", "-", 
+           RowBox[{"B11", "^", "2"}]}], ")"}]}]}], ")"}]}], "]"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Er2", "[", "ai2_", "]"}], " ", "=", 
+   RowBox[{"Simplify", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"h", "^", "2"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"2", " ", 
+         RowBox[{"m2", "^", "2"}]}], ")"}]}], ")"}], 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr2", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"B12", "^", "2"}], "-", 
+          RowBox[{"A12", "^", "2"}]}], ")"}]}], "+", 
+       RowBox[{"mi2", 
+        RowBox[{"(", 
+         RowBox[{"2", " ", "A12", " ", "B12"}], ")"}]}]}], ")"}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"Ei2", "[", "ai2_", "]"}], " ", "=", " ", 
+    RowBox[{"Simplify", "[", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"h", "^", "2"}], "/", 
+        RowBox[{"(", 
+         RowBox[{"2", " ", 
+          RowBox[{"m2", "^", "2"}]}], ")"}]}], ")"}], 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"mr2", 
+         RowBox[{"(", 
+          RowBox[{"2", " ", "A12", " ", "B12"}], ")"}]}], "+", 
+        RowBox[{"mi2", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"A12", "^", "2"}], " ", "-", 
+           RowBox[{"B12", "^", "2"}]}], ")"}]}]}], ")"}]}], "]"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Er3", "[", "ai3_", "]"}], " ", "=", 
+   RowBox[{"Simplify", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"h", "^", "2"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"2", " ", 
+         RowBox[{"m3", "^", "2"}]}], ")"}]}], ")"}], 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr3", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"B13", "^", "2"}], "-", 
+          RowBox[{"A13", "^", "2"}]}], ")"}]}], "+", 
+       RowBox[{"mi3", 
+        RowBox[{"(", 
+         RowBox[{"2", " ", "A13", " ", "B13"}], ")"}]}]}], ")"}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"Ei3", "[", "ai3_", "]"}], " ", "=", " ", 
+    RowBox[{"Simplify", "[", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"h", "^", "2"}], "/", 
+        RowBox[{"(", 
+         RowBox[{"2", " ", 
+          RowBox[{"m3", "^", "2"}]}], ")"}]}], ")"}], 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"mr3", 
+         RowBox[{"(", 
+          RowBox[{"2", " ", "A13", " ", "B13"}], ")"}]}], "+", 
+        RowBox[{"mi3", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"A13", "^", "2"}], " ", "-", 
+           RowBox[{"B13", "^", "2"}]}], ")"}]}]}], ")"}]}], "]"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Er4", "[", "ai4_", "]"}], " ", "=", 
+   RowBox[{"Simplify", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"h", "^", "2"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"2", " ", 
+         RowBox[{"m4", "^", "2"}]}], ")"}]}], ")"}], 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"mr4", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"B14", "^", "2"}], "-", 
+          RowBox[{"A14", "^", "2"}]}], ")"}]}], "+", 
+       RowBox[{"mi4", 
+        RowBox[{"(", 
+         RowBox[{"2", " ", "A14", " ", "B14"}], ")"}]}]}], ")"}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"Ei4", "[", "ai4_", "]"}], " ", "=", " ", 
+    RowBox[{"Simplify", "[", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"h", "^", "2"}], "/", 
+        RowBox[{"(", 
+         RowBox[{"2", " ", 
+          RowBox[{"m4", "^", "2"}]}], ")"}]}], ")"}], 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"mr4", 
+         RowBox[{"(", 
+          RowBox[{"2", " ", "A14", " ", "B14"}], ")"}]}], "+", 
+        RowBox[{"mi4", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"A14", "^", "2"}], " ", "-", 
+           RowBox[{"B14", "^", "2"}]}], ")"}]}]}], ")"}]}], "]"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"P11", " ", "=", " ", 
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Ei1", "[", "ai", "]"}], "/", 
+      RowBox[{"10", "^", "6"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"ai", ",", "0", ",", "100"}], "}"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", "Red"}], ",", 
+     RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"P12", " ", "=", " ", 
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Ei2", "[", "ai", "]"}], "/", 
+      RowBox[{"10", "^", "6"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"ai", ",", "0", ",", "100"}], "}"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", 
+      RowBox[{"Darker", "[", "Green", "]"}]}], ",", 
+     RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"P13", " ", "=", " ", 
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Ei3", "[", "ai", "]"}], "/", 
+      RowBox[{"10", "^", "6"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"ai", ",", "0", ",", "100"}], "}"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", "Purple"}], ",", 
+     RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P14", " ", "=", " ", 
+    RowBox[{"Plot", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Ei4", "[", "ai", "]"}], "/", 
+       RowBox[{"10", "^", "6"}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"ai", ",", "0", ",", "100"}], "}"}], ",", 
+      RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+      RowBox[{"PlotStyle", "\[Rule]", "Orange"}], ",", 
+      RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"P21", " ", "=", " ", 
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Er1", "[", "ai", "]"}], "/", 
+      RowBox[{"10", "^", "4"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"ai", ",", "0", ",", "100"}], "}"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", "Red"}], ",", 
+     RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"P22", " ", "=", " ", 
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Er2", "[", "ai", "]"}], "/", 
+      RowBox[{"10", "^", "4"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"ai", ",", "0", ",", "100"}], "}"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", 
+      RowBox[{"Darker", "[", "Green", "]"}]}], ",", 
+     RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"P23", " ", "=", " ", 
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Er3", "[", "ai", "]"}], "/", 
+      RowBox[{"10", "^", "4"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"ai", ",", "0", ",", "100"}], "}"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", "Purple"}], ",", 
+     RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P24", " ", "=", " ", 
+    RowBox[{"Plot", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Er4", "[", "ai", "]"}], "/", 
+       RowBox[{"10", "^", "4"}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"ai", ",", "0", ",", "100"}], "}"}], ",", 
+      RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+      RowBox[{"PlotStyle", "\[Rule]", "Orange"}], ",", 
+      RowBox[{"ImageSize", " ", "->", " ", "600"}]}], "]"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P1", " ", "=", " ", 
+    RowBox[{"Legended", "[", 
+     RowBox[{
+      RowBox[{"Show", "[", 
+       RowBox[{
+        RowBox[{"{", " ", 
+         RowBox[{"P11", ",", " ", "P12", ",", " ", "P13", ",", "  ", "P14"}], 
+         "}"}], ",", 
+        RowBox[{"PlotRange", "\[Rule]", " ", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{"0", ",", "30"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"Automatic", ",", "10"}], "}"}]}], "}"}]}], ",", 
+        RowBox[{"Axes", "\[Rule]", " ", "False"}], ",", 
+        RowBox[{"Frame", "\[Rule]", "True"}], ",", "\n", 
+        RowBox[{"FrameLabel", " ", "->", " ", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"Style", "[", 
+            RowBox[{
+            "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\) (\!\(\*SuperscriptBox[\(\
+\[Angstrom]\), \(-1\)]\))\>\"", ",", " ", "Italic", ",", " ", "20", ",", " ", 
+             
+             RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}],
+            ",", 
+           RowBox[{"Style", "[", 
+            RowBox[{
+            "\"\<\!\(\*SubscriptBox[\(E\), \(i\)]\) \[Times] \
+\!\(\*SuperscriptBox[\(10\), \(6\)]\) (\!\(\*SuperscriptBox[\(cm\), \
+\(-1\)]\))\>\"", ",", " ", "Italic", ",", " ", "20", ",", " ", 
+             RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], 
+            "]"}]}], "}"}]}], ",", "\n", 
+        RowBox[{"FrameStyle", " ", "->", " ", 
+         RowBox[{"Directive", "[", 
+          RowBox[{"Black", ",", " ", 
+           RowBox[{"Thickness", "[", "0.002", "]"}]}], "]"}]}], ",", "\n", 
+        " ", 
+        RowBox[{"FrameTicksStyle", " ", "->", " ", 
+         RowBox[{"Directive", "[", 
+          RowBox[{"Black", ",", " ", "18"}], "]"}]}], ",", "\n", " ", 
+        RowBox[{"BaseStyle", " ", "->", " ", 
+         RowBox[{"{", "\n", "   ", 
+          RowBox[{
+           RowBox[{"FontSize", " ", "->", " ", "18"}], ",", " ", "\n", "   ", 
+           
+           RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+           "\n", "   ", 
+           RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}]}], "\n", 
+          " ", "}"}]}]}], "]"}], ",", "\n", 
+      RowBox[{"Placed", "[", 
+       RowBox[{
+        RowBox[{"LineLegend", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"Red", ",", 
+            RowBox[{"Darker", "[", "Green", "]"}], ",", "Purple", ",", " ", 
+            "Orange"}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{
+           "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) = \
+\!\(\*SubscriptBox[\(m\), \(r\)]\)\>\"", ",", 
+            "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) = 2\!\(\*SubscriptBox[\(m\
+\), \(r\)]\)\>\"", ",", 
+            "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) = 4\!\(\*SubscriptBox[\(m\
+\), \(r\)]\)\>\"", ",", 
+            "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) = 6\!\(\*SubscriptBox[\(m\
+\), \(r\)]\)\>\""}], "}"}], ",", 
+          RowBox[{"LabelStyle", "\[Rule]", 
+           RowBox[{"Directive", "[", 
+            RowBox[{"Black", ",", 
+             RowBox[{"FontSize", "\[Rule]", "12"}], ",", 
+             RowBox[{"FontFamily", "\[Rule]", "\"\<Times\>\""}], ",", 
+             RowBox[{"FontSlant", "\[Rule]", "\"\<Italic\>\""}]}], "]"}]}]}], 
+         "]"}], ",", 
+        RowBox[{"Scaled", "[", 
+         RowBox[{"{", 
+          RowBox[{"0.91", ",", "0.85"}], "}"}], "]"}]}], "]"}]}], "]"}]}], 
+   ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"P10", " ", "=", " ", 
+   RowBox[{"Show", "[", 
+    RowBox[{
+     RowBox[{"{", " ", 
+      RowBox[{"P11", ",", " ", "P12", ",", " ", "P13", ",", "  ", "P14"}], 
+      "}"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"0", ",", "30"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"All", ",", "All"}], "}"}]}], "}"}]}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", "Red"}], ",", 
+     RowBox[{"Frame", " ", "->", " ", "True"}], ",", " ", 
+     RowBox[{"FrameStyle", "\[Rule]", 
+      RowBox[{"Directive", "[", "Black", "]"}]}], ",", 
+     RowBox[{"FrameLabel", "\[Rule]", " ", "None"}], ",", " ", 
+     RowBox[{"TicksStyle", "\[Rule]", 
+      RowBox[{"Directive", "[", "Black", "]"}]}], ",", "\n", 
+     RowBox[{"Axes", " ", "->", " ", "False"}], ",", " ", 
+     RowBox[{"ImageSize", "\[Rule]", "150"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P100", " ", "=", " ", 
+    RowBox[{"Show", "[", 
+     RowBox[{
+      RowBox[{"{", " ", 
+       RowBox[{"P11", ",", " ", "P12", ",", " ", "P13", ",", "  ", "P14"}], 
+       "}"}], ",", 
+      RowBox[{"PlotRange", "\[Rule]", " ", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"0", ",", "0.5"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"All", ",", "0"}], "}"}]}], "}"}]}], ",", 
+      RowBox[{"PlotStyle", "\[Rule]", "Red"}], ",", 
+      RowBox[{"Frame", " ", "->", " ", "True"}], ",", " ", 
+      RowBox[{"FrameStyle", "\[Rule]", 
+       RowBox[{"Directive", "[", "Black", "]"}]}], ",", 
+      RowBox[{"FrameLabel", "\[Rule]", " ", "None"}], ",", " ", 
+      RowBox[{"TicksStyle", "\[Rule]", 
+       RowBox[{"Directive", "[", "Black", "]"}]}], ",", "\n", 
+      RowBox[{"Axes", " ", "->", " ", "False"}], ",", " ", 
+      RowBox[{"ImageSize", "\[Rule]", "150"}]}], "]"}]}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"Show", "[", "\n", "  ", 
+   RowBox[{"P1", ",", "\n", "  ", 
+    RowBox[{"Graphics", "[", "\n", "    ", 
+     RowBox[{"Inset", "[", 
+      RowBox[{"P10", ",", " ", 
+       RowBox[{"Scaled", "[", 
+        RowBox[{"{", 
+         RowBox[{"0.85", ",", " ", "0.15"}], "}"}], "]"}]}], "]"}], "  ", 
+     "\n", "  ", "]"}], ",", "\n", "  ", 
+    RowBox[{"Graphics", "[", 
+     RowBox[{"Inset", "[", 
+      RowBox[{"P100", ",", " ", 
+       RowBox[{"Scaled", "[", 
+        RowBox[{"{", 
+         RowBox[{"0.85", ",", " ", "0.45"}], "}"}], "]"}]}], "]"}], "]"}]}], 
+   "\n", "]"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P2", " ", "=", " ", 
+    RowBox[{"Legended", "[", 
+     RowBox[{
+      RowBox[{"Show", "[", 
+       RowBox[{
+        RowBox[{"{", " ", 
+         RowBox[{"P21", ",", " ", "P22", ",", " ", "P23", ",", "  ", "P24"}], 
+         "}"}], ",", 
+        RowBox[{"PlotRange", "\[Rule]", " ", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{"Automatic", ",", "Automatic"}], "}"}], ",", 
+           "Automatic"}], "}"}]}], ",", 
+        RowBox[{"Axes", "\[Rule]", " ", "False"}], ",", 
+        RowBox[{"Frame", "\[Rule]", "True"}], ",", "\n", 
+        RowBox[{"FrameLabel", " ", "->", " ", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"Style", "[", 
+            RowBox[{
+            "\"\<\!\(\*SubscriptBox[\(a\), \(i\)]\) (\!\(\*SuperscriptBox[\(\
+\[Angstrom]\), \(-1\)]\))\>\"", ",", " ", "Italic", ",", " ", "20", ",", " ", 
+             
+             RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], "]"}],
+            ",", 
+           RowBox[{"Style", "[", 
+            RowBox[{
+            "\"\<\!\(\*SubscriptBox[\(E\), \(r\)]\)\[Times] \
+\!\(\*SuperscriptBox[\(10\), \(4\)]\) (\!\(\*SuperscriptBox[\(cm\), \
+\(-1\)]\))\>\"", ",", " ", "Italic", ",", " ", "20", ",", " ", 
+             RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}]}], 
+            "]"}]}], "}"}]}], ",", "\n", 
+        RowBox[{"FrameStyle", " ", "->", " ", 
+         RowBox[{"Directive", "[", 
+          RowBox[{"Black", ",", " ", 
+           RowBox[{"Thickness", "[", "0.002", "]"}]}], "]"}]}], ",", "\n", 
+        " ", 
+        RowBox[{"FrameTicksStyle", " ", "->", " ", 
+         RowBox[{"Directive", "[", 
+          RowBox[{"Black", ",", " ", "18"}], "]"}]}], ",", "\n", " ", 
+        RowBox[{"BaseStyle", " ", "->", " ", 
+         RowBox[{"{", "\n", "   ", 
+          RowBox[{
+           RowBox[{"FontSize", " ", "->", " ", "18"}], ",", " ", "\n", "   ", 
+           
+           RowBox[{"FontFamily", " ", "->", " ", "\"\<Times\>\""}], ",", " ", 
+           "\n", "   ", 
+           RowBox[{"FontSlant", " ", "->", " ", "\"\<Italic\>\""}]}], "\n", 
+          " ", "}"}]}]}], "]"}], ",", "\n", 
+      RowBox[{"Placed", "[", 
+       RowBox[{
+        RowBox[{"LineLegend", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"Red", ",", 
+            RowBox[{"Darker", "[", "Green", "]"}], ",", "Purple", ",", " ", 
+            "Orange"}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{
+           "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) = \
+\!\(\*SubscriptBox[\(m\), \(r\)]\)\>\"", ",", 
+            "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) = 2\!\(\*SubscriptBox[\(m\
+\), \(r\)]\)\>\"", ",", 
+            "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) = 4\!\(\*SubscriptBox[\(m\
+\), \(r\)]\)\>\"", ",", 
+            "\"\<\!\(\*SubscriptBox[\(m\), \(i\)]\) = 6\!\(\*SubscriptBox[\(m\
+\), \(r\)]\)\>\""}], "}"}], ",", 
+          RowBox[{"LabelStyle", "\[Rule]", 
+           RowBox[{"Directive", "[", 
+            RowBox[{"Black", ",", 
+             RowBox[{"FontSize", "\[Rule]", "12"}], ",", 
+             RowBox[{"FontFamily", "\[Rule]", "\"\<Times\>\""}], ",", 
+             RowBox[{"FontSlant", "\[Rule]", "\"\<Italic\>\""}]}], "]"}]}]}], 
+         "]"}], ",", 
+        RowBox[{"Scaled", "[", 
+         RowBox[{"{", 
+          RowBox[{"0.91", ",", "0.82"}], "}"}], "]"}]}], "]"}]}], "]"}]}], 
+   ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"P20", " ", "=", " ", 
+    RowBox[{"Show", "[", 
+     RowBox[{
+      RowBox[{"{", " ", 
+       RowBox[{"P21", ",", " ", "P22", ",", " ", "P23", ",", "  ", "P24"}], 
+       "}"}], ",", 
+      RowBox[{"PlotRange", "\[Rule]", " ", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"0", ",", "30"}], "}"}], ",", "All"}], "}"}]}], ",", 
+      RowBox[{"PlotStyle", "\[Rule]", "Red"}], ",", 
+      RowBox[{"Frame", " ", "->", " ", "True"}], ",", " ", 
+      RowBox[{"FrameStyle", "\[Rule]", 
+       RowBox[{"Directive", "[", "Black", "]"}]}], ",", 
+      RowBox[{"FrameLabel", "\[Rule]", " ", "None"}], ",", " ", 
+      RowBox[{"TicksStyle", "\[Rule]", 
+       RowBox[{"Directive", "[", "Black", "]"}]}], ",", "\n", 
+      RowBox[{"Axes", " ", "->", " ", "False"}], ",", " ", 
+      RowBox[{"ImageSize", "\[Rule]", "200"}]}], "]"}]}], ";"}], "\n"}], "\n", 
+ RowBox[{"Show", "[", "\n", "  ", 
+  RowBox[{"P2", ",", "\n", "  ", 
+   RowBox[{"Graphics", "[", "\n", "    ", 
+    RowBox[{"Inset", "[", 
+     RowBox[{"P20", ",", " ", 
+      RowBox[{"Scaled", "[", 
+       RowBox[{"{", 
+        RowBox[{"0.8", ",", " ", "0.2"}], "}"}], "]"}]}], "]"}], "  ", "\n", 
+    "  ", "]"}]}], "\n", "]"}]}], "Code",
+ CellChangeTimes->{{3.967535582149364*^9, 3.967535871253312*^9}, {
+  3.967535916643055*^9, 3.967536092911992*^9}, {3.967536137292251*^9, 
+  3.967536248881847*^9}, {3.96753630050912*^9, 3.967536391854589*^9}, {
+  3.96753643449189*^9, 3.9675365538849773`*^9}, {3.967539410657189*^9, 
+  3.967539458698471*^9}, {3.9675395267750893`*^9, 3.9675395432925863`*^9}, {
+  3.967539621380818*^9, 3.967539628002851*^9}, {3.967539699205728*^9, 
+  3.967539717951043*^9}, {3.9675397611917267`*^9, 3.967540002393038*^9}, {
+  3.973838829491891*^9, 3.973838835656797*^9}},
+ CellLabel->"In[52]:=",ExpressionUUID->"11b5d047-7531-4b4d-aa1c-ed5c3fd6ec10"]
+},
+WindowSize->{1854, 1011},
+WindowMargins->{{0, Automatic}, {0, Automatic}},
+FrontEndVersion->"12.0 for Linux x86 (64-bit) (April 8, 2019)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[558, 20, 7437, 194, 516, "Code",ExpressionUUID->"36b92195-8f92-4f29-8255-03acdcf15e6b"],
+Cell[7998, 216, 7440, 196, 570, "Code",ExpressionUUID->"548779cc-0b03-4a8e-9085-3a81c5e267c9"],
+Cell[15441, 414, 19350, 448, 1946, "Code",ExpressionUUID->"39e86e13-8fd8-492a-a89a-98aef105b900"],
+Cell[34794, 864, 20806, 497, 2302, "Code",ExpressionUUID->"9b2aa68e-16af-471f-b804-4d090aeaaa9d"],
+Cell[55603, 1363, 3122, 95, 340, "Code",ExpressionUUID->"aa34fce8-8538-4426-85f3-342a82306076"],
+Cell[58728, 1460, 18221, 505, 1559, "Code",ExpressionUUID->"99866c0d-42bc-44f2-b6e3-eb00339b6cf1"],
+Cell[76952, 1967, 913, 25, 142, "Code",ExpressionUUID->"9eaf310c-7137-4bb2-9dcd-1c3410928ed1"],
+Cell[77868, 1994, 14417, 417, 943, "Code",ExpressionUUID->"38de0296-0dbe-4687-9a0f-9c10494d5c92"],
+Cell[92288, 2413, 29022, 740, 1456, "Code",ExpressionUUID->"183a5816-3313-4429-80f9-408d30806371"],
+Cell[121313, 3155, 24810, 712, 1898, "Code",ExpressionUUID->"370cb071-6a4d-4a93-8caa-2a45111287eb"],
+Cell[146126, 3869, 6696, 209, 516, "Code",ExpressionUUID->"50074932-21a3-493c-91e9-da9d88bb9979"],
+Cell[152825, 4080, 26545, 751, 1942, "Code",ExpressionUUID->"11b5d047-7531-4b4d-aa1c-ed5c3fd6ec10"]
+}
+]
+*)
+
